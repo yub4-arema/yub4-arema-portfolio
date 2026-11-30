@@ -49,7 +49,7 @@ api/articles.js             Vercel Function。公開後も記事一覧を最新�
 ### よくある作業
 
 - **プロフィール / About Me を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン等) や本文を編集する
-- **作品を追加:** `src/content/works/<slug>.md` を作る。`/works/<slug>` とトップの Works に出る。`links` に GitHub などを書くとボタンになり、本文に YouTube の URL だけの行を書くと埋め込まれる。書き方は `25_bot.md` のコメントを参照
+- **作品を追加:** `src/content/works/_template.md` をコピーして `<slug>.md` を作る (`_` 始まりは除外される)。`/works/<slug>` とトップの Works に出る
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
 - **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない
 - **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)

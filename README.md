@@ -55,6 +55,6 @@ public/                     静的アセット (アイコン・画像など)
 - **プロフィール / About Me:** `src/content/profile.md` の frontmatter と本文を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
 - **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
-- **作品 (Works):** `src/content/works/<slug>.md` を追加します (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
+- **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
 - **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)

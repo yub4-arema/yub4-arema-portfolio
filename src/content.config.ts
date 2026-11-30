@@ -1,9 +1,9 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-// 作品の解説。src/content/works/<slug>.md を1つ置くと /works/<slug> ができる
+// 作品の解説。src/content/works/<slug>.md を1つ置くと /works/<slug> ができる (_始まりはテンプレ扱い)
 const works = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/works" }),
+  loader: glob({ pattern: ["**/*.md", "!**/_*.md"], base: "./src/content/works" }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
