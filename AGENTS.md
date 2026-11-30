@@ -34,9 +34,9 @@ src/
     profile.md              プロフィール (frontmatter: Hero/フッター、本文: About Me)
     sns.md                  自分の SNS。Hero のアイコンとフッターで共有
     links.md                ほかの人の個人サイト (トップ最下部の Links)
+    timeline.md             経歴 (date の昇順で並ぶ)
     works/*.md              作品1つ = 1ファイル
     favorites/*.md          好きなものの分類1つ = 1ファイル (漫画・音楽など)
-    timeline/*.md           経歴1件 = 1ファイル (date の昇順で並ぶ)
   lib/
     content.ts              profile / sns / links / timeline の取得ヘルパー
     articles.ts             Zenn / note / Sizu.me の RSS をビルド時に取得
@@ -52,7 +52,7 @@ api/articles.js             Vercel Function。公開後も記事一覧を最新�
 - **作品を追加:** `src/content/works/<slug>.md` を作る。`/works/<slug>` とトップの Works に出る。`links` に GitHub などを書くとボタンになり、本文に YouTube の URL だけの行を書くと埋め込まれる。書き方は `25_bot.md` のコメントを参照
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
 - **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない
-- **経歴 (Timeline) を追加:** `src/content/timeline/<date>.md` を作る (`date`・`title` と本文)。`date` 順に並ぶ
+- **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない
 - **記事一覧の行の見た目を変える:** `src/lib/articleRow.ts` だけを直す。トップと記事一覧のスクリプトも同じクラスを使っている

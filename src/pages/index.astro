@@ -19,12 +19,7 @@ import {
 const profile = await getProfile();
 const { Content: AboutMe } = await render(profile);
 
-const timeline = await Promise.all(
-    (await getTimeline()).map(async (entry) => ({
-        ...entry.data,
-        Content: (await render(entry)).Content,
-    })),
-);
+const timeline = await getTimeline();
 
 // アイコンがあるものだけ Hero に並べる
 const heroLinks = (await getSnsLinks()).filter((link) => link.icon);
@@ -150,9 +145,9 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                 <section>
                     <h2 class={subSectionTitle}>Timeline</h2>
                     <ol class="m-0 list-none p-0">
-                        {timeline.map(({ date, title, Content }) => (
+                        {timeline.map(({ date, title, content }) => (
                             <TimelineItem date={date} title={title}>
-                                <Content />
+                                {content}
                             </TimelineItem>
                         ))}
                     </ol>

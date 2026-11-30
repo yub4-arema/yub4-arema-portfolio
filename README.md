@@ -35,9 +35,9 @@ src/
     profile.md              プロフィール (frontmatter: Hero/フッター、本文: About Me)
     sns.md                  自分の SNS (Hero のアイコンとフッター)
     links.md                ほかの人の個人サイト (Links)
+    timeline.md             経歴 (date 昇順)
     works/*.md              作品 (1作品 = 1ファイル)
     favorites/*.md          好きなもの (1分類 = 1ファイル)
-    timeline/*.md           経歴 (date 昇順)
   lib/
     content.ts              profile / sns / links / timeline の取得ヘルパー
     articles.ts             Zenn / note / Sizu.me の RSS 取得
@@ -57,4 +57,4 @@ public/                     静的アセット (アイコン・画像など)
 - **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
 - **作品 (Works):** `src/content/works/<slug>.md` を追加します (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
-- **経歴 (Timeline):** `src/content/timeline/<date>.md` を追加します (`date` の昇順で表示)
+- **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)

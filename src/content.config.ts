@@ -60,13 +60,20 @@ const profile = defineCollection({
   }),
 });
 
-// 経歴。src/content/timeline/*.md を1つ置くと1行増える。本文がその説明になる
+// 経歴。date の昇順で並ぶ
 const timeline = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/timeline" }),
+  loader: glob({ pattern: "timeline.md", base: "./src/content" }),
   schema: z.object({
-    // 年月 (例: 2025-04)。この順に並ぶ
-    date: z.string().regex(/^\d{4}(-\d{2})?(-\d{2})?$/),
-    title: z.string(),
+    items: z
+      .array(
+        z.object({
+          // 年月 (例: 2025-04)。この順に並ぶ
+          date: z.string().regex(/^\d{4}(-\d{2})?(-\d{2})?$/),
+          title: z.string(),
+          content: z.string().optional(),
+        }),
+      )
+      .default([]),
   }),
 });
 
