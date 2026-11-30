@@ -1,0 +1,107 @@
+---
+import { illustrations, manga, music } from "../data/favorites";
+
+const groupTitle = "m-0 mb-4 text-[0.95rem] font-bold";
+
+// href があればリンク、無ければただの要素
+const linkAttrs = (href?: string) =>
+  href ? { href, target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<div class="flex flex-col gap-12">
+  {
+    manga.length > 0 && (
+      <div>
+        <h3 class={groupTitle}>漫画</h3>
+        <ul class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible">
+          {manga.map(({ title, image, href }) => {
+            const Tag = href ? "a" : "div";
+            return (
+              <li class="w-28 shrink-0 sm:w-auto">
+                <Tag class="group block text-inherit no-underline" {...linkAttrs(href)}>
+                  {image ? (
+                    <img
+                      src={image}
+                      alt=""
+                      class="block aspect-[2/3] w-full rounded-md object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="aspect-[2/3] w-full rounded-md bg-ink/[0.05]" />
+                  )}
+                  <p class="mt-2 mb-0 text-xs leading-5 text-ink/70 group-hover:text-ink">
+                    {title}
+                  </p>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    music.length > 0 && (
+      <div>
+        <h3 class={groupTitle}>音楽</h3>
+        <ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
+          {music.map(({ title, artist, image, href }) => {
+            const Tag = href ? "a" : "div";
+            return (
+              <li class="border-b border-ink/10">
+                <Tag
+                  class="group flex items-center gap-3 py-2.5 text-inherit no-underline"
+                  {...linkAttrs(href)}
+                >
+                  {image ? (
+                    <img
+                      src={image}
+                      alt=""
+                      class="size-11 shrink-0 rounded object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="size-11 shrink-0 rounded bg-ink/[0.05]" />
+                  )}
+                  <div class="min-w-0">
+                    <p class="m-0 truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">
+                      {title}
+                    </p>
+                    <p class="m-0 truncate text-xs text-ink/50">{artist}</p>
+                  </div>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    illustrations.length > 0 && (
+      <div>
+        <h3 class={groupTitle}>イラスト</h3>
+        <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4">
+          {illustrations.map(({ image, alt, credit, href }) => {
+            const Tag = href ? "a" : "div";
+            return (
+              <li>
+                <Tag class="block text-inherit no-underline" {...linkAttrs(href)}>
+                  <img
+                    src={image}
+                    alt={alt}
+                    class="block aspect-square w-full rounded-md object-cover"
+                    loading="lazy"
+                  />
+                  {credit && <p class="mt-1.5 mb-0 text-xs text-ink/50">{credit}</p>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+</div>

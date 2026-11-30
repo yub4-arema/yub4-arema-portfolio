@@ -1,414 +1,368 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Sns from "../components/Sns.astro";
+import Sns from "../components/sns.astro";
+import Links from "../components/Links.astro";
+import { siteLinks } from "../data/links";
 import Footer from "../components/Footer.astro";
 import AboutMe from "./aboutme/about_me.md";
 import Work from "../components/work.astro";
 import TimelineItem from "../components/Timeline.astro";
 import Article from "../components/Article.astro";
+import Favorites from "../components/Favorites.astro";
+import { getCollection } from "astro:content";
+import { getAllArticles } from "../lib/articles";
 
 const timelineData = [
-  {
-    date: "2006-09",
-    title: "爆誕",
-    content: "最初に話した言葉は天上天下唯我独尊.",
-  },
     {
-    date: "2022-04",
-    title: "都立新宿高等学校入学",
-    content: "弓道部は半年で幽霊と化す.放送部に染まり、癒着先の生徒会に染まる.",
-  },
-  {
-    date: "2025-04",
-    title: "電気通信大学入学",
-    content: "電気通信大学一類に入学,あとteam411に加入",
-  },
+        date: "2006-09",
+        title: "爆誕",
+        content: "最初に話した言葉は天上天下唯我独尊.",
+    },
+    {
+        date: "2022-04",
+        title: "都立新宿高等学校入学",
+        content:
+            "弓道部は半年で幽霊と化す.放送部に染まり、癒着先の生徒会に染まる.",
+    },
+    {
+        date: "2025-04",
+        title: "電気通信大学入学",
+        content: "電気通信大学一類に入学,あとteam411に加入",
+    },
 ];
 
-const snsList = [
-  {
-    sns: "GitHub",
-    id: "@yub4-arema",
-    icon: "/icons/github-mark-white.svg",
-    bgColor: "rgba(30,30, 30, 0.8)",
-    idColor: "white",
-    href: "https://github.com/yub4-arema",
-  },
-  {
-    sns: "Twitter",
-    id: "@yub4_arema",
-    icon: "/icons/logo-white.png",
-    bgColor: "rgba(0, 0, 0, 0.9)",
-    idColor: "white",
-    href: "https://twitter.com/yub4_arema",
-  },
-  {
-    sns: "zenn",
-    id: "yub4_arema",
-    icon: "/icons/logo-only.svg",
-    bgColor: "rgba(255,255,255, 0.5)",
-    idColor: "black",
-    href: "https://zenn.dev/yub4_arema",
-  },
-];
+// アイコンがあるものだけ Hero に並べる。全部の一覧はページ下の Links
+const heroLinks = siteLinks.filter((link) => link.icon);
 
-const workList = [
-  {
-    title: "25_bot",
-    description: "UEC25生のtwitter投稿を取得するLLMと会話ができるbotです。",
-    image: "/photos/works/25_bot.png",
-    href: "https://25bot.vercel.app/",
-  },
-];
+const works = (await getCollection("works")).sort(
+    (a, b) => a.data.order - b.data.order,
+);
 
-const articleList = [
-  {
-    title: "初学者のためのReactによるToDoアプリ作成手順",
-    href: "https://zenn.dev/team411/articles/c44fb18bfe22c2",
-    date: "2025/12/05に公開",
-    service: "Zenn",
-  },
-  {
-    title: "Geminiは馬鹿である（20251221現在）",
-    href: "https://sizu.me/yub4_arema/posts/s6uft646nu3h",
-    date: "2025/12/21に公開",
-    service: "Sizu.me",
-  },
-];
+// クライアント側の再取得 (下の <script>) と件数をそろえる
+const RECENT_ARTICLE_COUNT = 6;
+const allArticles = await getAllArticles();
+const recentArticles = allArticles.slice(0, RECENT_ARTICLE_COUNT);
+
+const sectionTitle =
+    "m-0 mb-8 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-wide";
+const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
 ---
 
 <Layout>
-  <>
-    <div class="hero-section">
-      <div class="hero-card">
-        <div class="hero-intro">
-          <div class="hero-avatar-container">
-            <img
-              src="/photos/iconpin.png"
-              class="hero-avatar"
-              alt="Yubarema Logo"
-            />
-          </div>
-          <div class="hero-sentence">
-            <h1 class="hero-name">湯葉あれま</h1>
-            <p class="hero-id">@yub4-arema</p>
-            <p class="hero-tagline">プログラミングができなくてぇ...</p>
-          </div>
+    <header class="hero-section">
+        <div class="hero-card">
+            <div class="hero-intro">
+                <div class="hero-avatar-container">
+                    <img
+                        src="/photos/iconpin.png"
+                        class="hero-avatar"
+                        alt="湯葉あれまのアイコン"
+                    />
+                </div>
+                <div class="hero-sentence">
+                    <h1 class="hero-name">湯葉あれま</h1>
+                    <p class="hero-id">@yub4-arema</p>
+                    <p class="hero-tagline">プログラミングができなくてぇ...</p>
+                </div>
+            </div>
+            <div class="hero-sns">
+                {heroLinks.map((link) => <Sns {...link} />)}
+            </div>
         </div>
-        <div class="hero-sns">
-          {
-            snsList.map(({ sns, id, icon, bgColor, idColor, href }) => (
-              <Sns
-                sns={sns}
-                id={id}
-                icon={icon}
-                bgColor={bgColor}
-                idColor={idColor}
-                href={href}
-              />
-            ))
-          }
-        </div>
-      </div>
+
+        <a
+            href="#content"
+            class="scroll-cue"
+            aria-label="コンテンツへスクロール"
+        >
+            <span class="scroll-cue-label">下もあるよ！！！</span>
+        </a>
+    </header>
+
+    <div
+        class="h-[clamp(6rem,12vw,10rem)] w-full bg-linear-to-b from-[rgba(230,230,230,0.28)] to-white"
+        aria-hidden="true"
+    >
     </div>
-    <div class="spacer"></div>
-    <div class="main-sections">
-      <div class="section-cards">
-        <div class="section-card">
-          <div class="section-header">
-            <h2 class="section-title">About Me</h2>
-          </div>
-          <div class="aboutme-content">
-            <AboutMe />
-          </div>
-        </div>
-        <div class="section-card">
-          <div class="section-header">
-            <h2 class="section-title">GreatestHistory</h2>
-          </div>
 
-          <ol class="relative border-l border-[#EEF279] ml-3">
-            {
-              timelineData.map(({ date, title, content }) => (
-                <TimelineItem date={date} title={title}>
-                  {content}
-                </TimelineItem>
-              ))
-            }
-          </ol>
-        </div>
-      </div>
+    <main
+        id="content"
+        class="bg-white px-[clamp(1.25rem,4vw,2.5rem)] pt-[clamp(2rem,6vw,4rem)] text-ink"
+    >
+        <div
+            class="mx-auto flex max-w-[1040px] flex-col gap-[clamp(5rem,10vw,8rem)]"
+        >
+            <section id="works">
+                <h2 class={sectionTitle}>Works</h2>
+                <div class="flex flex-col gap-[clamp(3rem,6vw,5rem)]">
+                    {works.map(({ id, data }) => (
+                        <Work
+                            slug={id}
+                            title={data.title}
+                            summary={data.summary}
+                            image={data.image}
+                            tags={data.tags}
+                        />
+                    ))}
+                </div>
+            </section>
 
-        <div class="section-cards">
-          <div class="section-card">
-            <div class="section-header">
-              <h2 class="section-title">SomeWorks</h2>
-            </div>
-            <div class="works-grid">
-              {
-                workList.map(({ title, description, image, href }) => (
-                  <Work
-                    title={title}
-                    description={description}
-                    image={image}
-                    href={href}
-                  />
-                ))
-              }
-            </div>
-          </div>
-          <div class="section-card">
-            <div class="section-header">
-              <h2 class="section-title">RecentArticles</h2>
-            </div>
-            <div class="articles-list">
-              {
-                articleList.map(({ title, href, date, service }) => (
-                  <Article
-                    title={title}
-                    href={href}
-                    date={date}
-                    service={service}
-                  />
-                ))
-              }
-            </div>
-            <a
-              class="inline-flex items-center text-center gap-2 px-4 py-2 bg-white text-[#A60A0A] rounded-md border-2 font-bold text-[clamp(0.85rem,2vw,0.95rem)] border border-[#A60A0A] hover:bg-[#A60A0A] hover:text-white w-full justify-center mt-4"
-              href="/articles/"
+            <section>
+                <h2 class={sectionTitle}>Articles</h2>
+                <div
+                    id="recent-articles-list"
+                    class="grid gap-x-10 md:grid-cols-2"
+                >
+                    {recentArticles.map(({ title, href, date, service }) => (
+                        <Article
+                            title={title}
+                            href={href}
+                            date={date}
+                            service={service}
+                        />
+                    ))}
+                </div>
+                <a
+                    class="mt-6 inline-block text-sm font-bold no-underline hover:underline hover:underline-offset-4"
+                    href="/articles/"
+                >
+                    すべての記事 →
+                </a>
+            </section>
+
+            <section>
+                <h2 class={subSectionTitle}>好きなもの</h2>
+                <Favorites />
+            </section>
+
+            <div
+                class="grid items-start gap-[clamp(3rem,6vw,4.5rem)] md:grid-cols-2 md:gap-x-[clamp(2.5rem,6vw,5rem)]"
             >
-              その他を見る
-            </a>
-          </div>
+                <section>
+                    <h2 class={subSectionTitle}>About Me</h2>
+                    <AboutMe />
+                </section>
+
+                <section>
+                    <h2 class={subSectionTitle}>Timeline</h2>
+                    <ol class="m-0 list-none p-0">
+                        {timelineData.map(({ date, title, content }) => (
+                            <TimelineItem date={date} title={title}>
+                                {content}
+                            </TimelineItem>
+                        ))}
+                    </ol>
+                </section>
+            </div>
+
+            <section>
+                <h2 class={subSectionTitle}>Links</h2>
+                <Links />
+            </section>
         </div>
-      </div>
-    </div>
-  </>
-  <style>
-    .hero-section {
-      background-color: rgba(230, 230, 230, 0.3);
-      background-size: cover;
-      height: 100vh;
-      width: 100vw;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: left;
-    }
 
-    .hero-card {
-      background-color: rgba(230, 230, 230, 0.5);
-      box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
-      padding: 2rem;
-      border-radius: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: #000;
-    }
+        <Footer />
+    </main>
 
-    .hero-intro {
-      display: flex;
-      padding: 1rem;
-      gap: 4rem;
-    }
+    <script>
+        import { createArticleRow, type ArticleItem } from "../lib/articleRow";
 
-    .hero-avatar-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .hero-sentence {
-      margin-top: -8vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      text-align: left;
-    }
+        const RECENT_ARTICLE_COUNT = 6;
 
-    .hero-avatar {
-      border-radius: 50%;
-      width: clamp(10rem, 40vw, 20rem);
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      margin-top: -15vh;
-      margin-bottom: 1rem;
-    }
+        async function refreshRecentArticles() {
+            const container = document.getElementById("recent-articles-list");
+            if (!container) return;
 
-    .hero-sns {
-      display: flex;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
+            try {
+                const res = await fetch("/api/articles");
+                if (!res.ok) return;
+                const data = await res.json();
+                if (
+                    !Array.isArray(data?.articles) ||
+                    data.articles.length === 0
+                )
+                    return;
 
-    .hero-name {
-      font-size: 2.5vw;
-      font-weight: bold;
-    }
+                const topArticles: ArticleItem[] = data.articles.slice(0, RECENT_ARTICLE_COUNT);
+                const currentLinks = Array.from(
+                    container.querySelectorAll("a"),
+                ).map((a) => a.getAttribute("href"));
+                const nextLinks = topArticles.map((item) => item.href);
+                if (JSON.stringify(currentLinks) === JSON.stringify(nextLinks))
+                    return;
 
-    .hero-id {
-      color: rgba(50, 50, 50, 1);
-    }
+                container.replaceChildren(...topArticles.map(createArticleRow));
+            } catch {
+                // 静的ビルド済みの記事がそのまま表示されるため無視して安全にフォールバック
+            }
+        }
 
-    .hero-tagline {
-      font-size: clamp(1rem, 3vw, 1.4rem);
-    }
+        refreshRecentArticles();
+    </script>
 
-    .spacer {
-      background: linear-gradient(
-        180deg,
-        rgba(230, 230, 230, 0.3) 20%,
-        rgba(0, 0, 0, 0.6) 80%
-      );
-      height: 20rem;
-      width: 100%;
-    }
+    <style>
+        /* Hero Section — 既存のタイトルデザインの世界観を維持 */
+        .hero-section {
+            position: relative;
+            background-color: rgba(230, 230, 230, 0.28);
+            background-size: cover;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: left;
+            padding: 2rem 1.25rem;
+        }
 
-    .main-sections {
-      flex: auto;
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      background-color: rgba(0, 0, 0, 0.6);
-      padding-top: clamp(3rem, 8vw, 6rem);
-      padding-bottom: clamp(3rem, 8vw, 6rem);
-      gap: clamp(2rem, 6vw, 4rem);
-      padding: 2rem;
-    }
+        .hero-card {
+            background-color: rgba(235, 235, 232, 0.54);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+            padding: 2rem 2.5rem;
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #0d0d0d;
+        }
 
-    .section-cards {
-      display: flex;
-      flex-direction: column;
-      width: 40%;
-      gap: clamp(2rem, 6vw, 4rem);
-    }
+        .hero-intro {
+            display: flex;
+            padding: 1rem;
+            gap: 3.5rem;
+        }
 
-    .section-card {
-      background-color: rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 20px 25px -5px rgba(0, 0, 0, 0.1),
-        0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      padding: clamp(1rem, 6vw, 3rem);
-      border-radius: 1rem;
-      height: fit-content;
-    }
+        .hero-avatar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .section-header {
-      border-left: 4px solid #a60a0a;
-      padding-left: 1.5rem;
-      margin-bottom: 2rem;
-    }
+        .hero-sentence {
+            margin-top: -6vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            gap: 0.25rem;
+        }
 
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700;
-      color: #0d0d0d;
-      margin-bottom: 1rem;
-    }
+        .hero-avatar {
+            border-radius: 50%;
+            width: clamp(10rem, 32vw, 18rem);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            margin-top: -14vh;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.22));
+        }
 
-    .aboutme-content {
-      color: #0d0d0d;
-      line-height: 1.625;
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
-    }
+        .hero-sns {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
 
-    .aboutme-content > * + * {
-      margin-top: 1rem;
-    }
+        .hero-name {
+            margin: 0;
+            font-size: clamp(1.9rem, 2.6vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #0d0d0d;
+        }
 
-    .works-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2rem, 4vw, 3rem);
-    }
+        .hero-id {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: rgba(35, 35, 35, 0.82);
+        }
 
-    .articles-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+        .hero-tagline {
+            margin: 0.4rem 0 0 0;
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            color: #1f1f1f;
+        }
 
-    @media (max-width: 1024px) {
-      .hero-section {
-        height: auto;
-        min-height: 100vh;
-        padding: clamp(2rem, 6vw, 4rem) 1.5rem;
-      }
+        /* Scroll Cue */
+        .scroll-cue {
+            position: absolute;
+            bottom: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            color: rgba(20, 20, 20, 0.72);
+            transition:
+                opacity 0.25s ease,
+                transform 0.25s ease;
+        }
 
-      .hero-card {
-        width: min(92vw, 720px);
-        padding: clamp(1.5rem, 4vw, 2.5rem);
-      }
+        .scroll-cue:hover {
+            opacity: 1;
+            transform: translateY(3px);
+        }
 
-      .hero-intro {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 2rem;
-      }
+        .scroll-cue-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+        }
 
-      .hero-sentence {
-        margin-top: 0;
-        align-items: center;
-      }
+        @media (max-width: 960px) {
+            .hero-section {
+                min-height: 100svh;
+                padding: 5rem 1.25rem 4.5rem;
+            }
 
-      .hero-name {
-        font-size: clamp(1.8rem, 5vw, 2.4rem);
-      }
+            .hero-card {
+                width: min(92vw, 680px);
+                padding: clamp(1.5rem, 4vw, 2.25rem);
+            }
 
-      .main-sections {
-        flex-direction: column;
-        align-items: center;
-      }
+            .hero-intro {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1.25rem;
+            }
 
-      .section-cards {
-        width: min(92vw, 820px);
-      }
-    }
+            .hero-avatar {
+                width: clamp(8.5rem, 42vw, 13.5rem);
+                margin-top: -5.5rem;
+                margin-bottom: 0;
+            }
 
-    @media (max-width: 640px) {
-      .hero-card {
-        width: 92vw;
-        border-radius: 1.5rem;
-      }
+            .hero-sentence {
+                margin-top: 0;
+                align-items: center;
+                text-align: center;
+            }
+        }
 
-      .hero-avatar {
-        width: clamp(8rem, 45vw, 14rem);
-        margin-top: 0;
-      }
+        @media (max-width: 640px) {
+            .hero-card {
+                width: 92vw;
+                border-radius: 1.5rem;
+            }
 
-      .hero-tagline {
-        font-size: clamp(0.95rem, 4vw, 1.2rem);
-      }
+            .hero-avatar {
+                margin-top: -4.25rem;
+            }
 
-      .main-sections {
-        padding: 1.5rem 1rem;
-        gap: 2.5rem;
-      }
-
-      .section-card {
-        padding: clamp(1.25rem, 6vw, 2.25rem);
-      }
-
-      .section-header {
-        margin-bottom: 1.5rem;
-      }
-
-      .section-title {
-        font-size: clamp(1.5rem, 6vw, 2rem);
-      }
-    }
-
-    @media (min-width: 768px) {
-      .works-grid {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-      }
-    }
-  </style>
+            .scroll-cue {
+                display: none;
+            }
+        }
+    </style>
 </Layout>

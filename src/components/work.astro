@@ -1,44 +1,44 @@
 ---
-const { title, description, image, href } = Astro.props;
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  image?: string;
+  tags?: string[];
+}
 
-const hasLink = typeof href === "string" && href.length > 0;
+const { slug, title, summary, image, tags = [] } = Astro.props;
 ---
 
-<article class="group cursor-pointer">
-  <div class="bg-white rounded-lg overflow-hidden duration-300 border-4 border-[#7f7f7f] p-1 ">
-    {/* Image Container */}
-    <div class="relative overflow-hidden bg-gray-100 aspect-video ">
-      <img
-        src={image ? image : "/photos/comingsoon.png"}
-        alt={title ? title : "タイトルがないよー！！制作者の程度が知れるね！！"}
-        class="aspect-video"
-      />
-    </div>
-
-    {/* Content Container */}
-    <div class="p-2">
-      <h3 class="text-[clamp(1.2rem,3vw,1.5rem)] font-bold text-[#0D0D0D] mb-1 group-hover:text-[#A60A0A] transition-colors duration-300">
-        {title ? title : "タイトルがないよー！！制作者の程度が知れるね！！"}
-      </h3>
-      <p class="text-[clamp(0.9rem,2vw,1rem)] text-[#333333] leading-relaxed mb-1">
-        {
-          description
-            ? description
-            : "まだ公開できる情報がないよー制作者の程度が知れるね！！"
-        }
-      </p>
-      {
-        hasLink ? (
-          <a
-            href={href}
-            class="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#A60A0A] rounded-md border-2 font-bold text-[clamp(0.85rem,2vw,0.95rem)] border border-[#A60A0A] hover:bg-[#A60A0A] hover:text-white"
-          >
-            詳細を見る →
-          </a>
-        ) : (
-          <p class="text-[0.85rem] text-gray-400">リンクがないよー！！</p>
-        )
-      }
-    </div>
+<a
+  href={`/works/${slug}/`}
+  class="group grid items-center gap-x-[clamp(2rem,5vw,4rem)] gap-y-6 text-inherit no-underline md:grid-cols-[3fr_2fr]"
+>
+  <div class="rounded-2xl bg-ink/[0.04] p-[clamp(1rem,3vw,2rem)]">
+    {
+      image ? (
+        <img
+          src={image}
+          alt=""
+          class="block aspect-video w-full rounded-lg object-cover object-top shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-transform duration-500 group-hover:scale-[1.02]"
+          loading="lazy"
+        />
+      ) : (
+        <div class="grid aspect-video place-items-center text-sm text-ink/40">
+          No Image
+        </div>
+      )
+    }
   </div>
-</article>
+
+  <div>
+    <h3 class="m-0 text-[clamp(1.5rem,3vw,2rem)] font-bold">{title}</h3>
+    <p class="mt-3 mb-0 leading-7 text-ink/70">{summary}</p>
+    {tags.length > 0 && <p class="mt-3 mb-0 text-sm text-ink/50">{tags.join(" / ")}</p>}
+    <span
+      class="mt-5 inline-block text-sm font-bold group-hover:underline group-hover:underline-offset-4"
+    >
+      詳しく見る →
+    </span>
+  </div>
+</a>
