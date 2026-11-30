@@ -1,0 +1,4 @@
+# install 時にビルドスクリプトの実行を許可するパッケージ
+allowBuilds:
+  esbuild: true
+  sharp: true

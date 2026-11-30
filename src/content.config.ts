@@ -11,9 +11,7 @@ const works = defineCollection({
     // 作品そのもの（「サイトを開く」ボタン）
     url: z.string().url().optional(),
     // GitHub・紹介動画・スライドなど。label を省くと URL から自動で付ける
-    links: z
-      .array(z.object({ url: z.string().url(), label: z.string().optional() }))
-      .default([]),
+    links: z.array(z.object({ url: z.string().url(), label: z.string().optional() })).default([]),
     // 一番上にスクリーンショットの代わりに出す YouTube 動画
     video: z.string().url().optional(),
     tags: z.array(z.string()).default([]),

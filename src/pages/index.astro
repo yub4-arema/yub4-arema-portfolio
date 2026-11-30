@@ -34,7 +34,7 @@ const timelineData = [
 // アイコンがあるものだけ Hero に並べる。全部の一覧はページ下の Links
 const heroLinks = siteLinks.filter((link) => link.icon);
 
-const works = (await getCollection("works")).sort(
+const works = (await getCollection("works")).toSorted(
     (a, b) => a.data.order - b.data.order,
 );
 

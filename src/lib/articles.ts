@@ -84,9 +84,7 @@ function decodeXmlEntities(raw: string): string {
     .trim();
 
   return withoutCdata
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16))
-    )
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
@@ -99,10 +97,7 @@ function decodeXmlEntities(raw: string): string {
 function extractTagText(block: string, tagNames: string[]): string {
   for (const tag of tagNames) {
     const escaped = tag.replace(":", "\\:");
-    const regex = new RegExp(
-      `<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`,
-      "i"
-    );
+    const regex = new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`, "i");
     const match = block.match(regex);
     if (match?.[1]) {
       return decodeXmlEntities(match[1]);
@@ -160,19 +155,12 @@ export function parseFeedXml(xml: string, service: ArticleService): ArticleItem[
   for (const block of blocks) {
     const title = extractTagText(block, ["title"]);
     const href = extractLink(block);
-    const rawDate = extractTagText(block, [
-      "pubDate",
-      "dc:date",
-      "published",
-      "updated",
-    ]);
+    const rawDate = extractTagText(block, ["pubDate", "dc:date", "published", "updated"]);
 
     if (!title || !href) continue;
 
     const parsedDate = rawDate ? new Date(rawDate) : new Date(0);
-    const validDate = Number.isNaN(parsedDate.getTime())
-      ? new Date(0)
-      : parsedDate;
+    const validDate = Number.isNaN(parsedDate.getTime()) ? new Date(0) : parsedDate;
 
     items.push({
       title,
@@ -220,9 +208,7 @@ export async function getAllArticles(): Promise<ArticleItem[]> {
     });
   }
 
-  const settled = await Promise.allSettled(
-    FEED_SOURCES.map((source) => fetchSingleFeed(source))
-  );
+  const settled = await Promise.allSettled(FEED_SOURCES.map((source) => fetchSingleFeed(source)));
 
   settled.forEach((result, index) => {
     const service = FEED_SOURCES[index].service;
@@ -248,5 +234,5 @@ export async function getAllArticles(): Promise<ArticleItem[]> {
     }
   });
 
-  return Array.from(map.values()).sort((a, b) => b.timestamp - a.timestamp);
+  return Array.from(map.values()).toSorted((a, b) => b.timestamp - a.timestamp);
 }

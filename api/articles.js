@@ -43,9 +43,7 @@ function decodeXmlEntities(raw) {
     .trim();
 
   return withoutCdata
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16))
-    )
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
@@ -58,10 +56,7 @@ function decodeXmlEntities(raw) {
 function extractTagText(block, tagNames) {
   for (const tag of tagNames) {
     const escaped = tag.replace(":", "\\:");
-    const regex = new RegExp(
-      `<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`,
-      "i"
-    );
+    const regex = new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`, "i");
     const match = block.match(regex);
     if (match?.[1]) {
       return decodeXmlEntities(match[1]);
@@ -110,26 +105,18 @@ function normalizeUrl(url) {
 function parseFeedXml(xml, service) {
   const items = [];
   const itemMatches = xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) ?? [];
-  const entryMatches =
-    xml.match(/<entry(?:\s[^>]*)?>[\s\S]*?<\/entry>/gi) ?? [];
+  const entryMatches = xml.match(/<entry(?:\s[^>]*)?>[\s\S]*?<\/entry>/gi) ?? [];
   const blocks = itemMatches.length > 0 ? itemMatches : entryMatches;
 
   for (const block of blocks) {
     const title = extractTagText(block, ["title"]);
     const href = extractLink(block);
-    const rawDate = extractTagText(block, [
-      "pubDate",
-      "dc:date",
-      "published",
-      "updated",
-    ]);
+    const rawDate = extractTagText(block, ["pubDate", "dc:date", "published", "updated"]);
 
     if (!title || !href) continue;
 
     const parsedDate = rawDate ? new Date(rawDate) : new Date(0);
-    const validDate = Number.isNaN(parsedDate.getTime())
-      ? new Date(0)
-      : parsedDate;
+    const validDate = Number.isNaN(parsedDate.getTime()) ? new Date(0) : parsedDate;
 
     items.push({
       title,
@@ -173,7 +160,7 @@ export default async function handler(_req, res) {
       }
       const xml = await response.text();
       return parseFeedXml(xml, source.service);
-    })
+    }),
   );
 
   settled.forEach((result, index) => {
@@ -200,14 +187,9 @@ export default async function handler(_req, res) {
     }
   });
 
-  const articles = Array.from(map.values()).sort(
-    (a, b) => b.timestamp - a.timestamp
-  );
+  const articles = Array.from(map.values()).toSorted((a, b) => b.timestamp - a.timestamp);
 
-  res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=1800, stale-while-revalidate=86400"
-  );
+  res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=86400");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.status(200).json({ articles });
 }
