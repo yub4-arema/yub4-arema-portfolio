@@ -38,7 +38,7 @@ const works = (await getCollection("works")).sort(
     (a, b) => a.data.order - b.data.order,
 );
 
-// クライアント側の再取得 (下の <script>) と件数をそろえる
+// ページ下部のクライアント側スクリプトの件数とそろえる
 const RECENT_ARTICLE_COUNT = 6;
 const allArticles = await getAllArticles();
 const recentArticles = allArticles.slice(0, RECENT_ARTICLE_COUNT);
