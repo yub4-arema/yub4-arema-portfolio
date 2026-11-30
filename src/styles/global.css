@@ -1,152 +1,95 @@
 @import "tailwindcss";
 
-:root {
-	--font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, -apple-system,
-		BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
-		"Noto Sans JP", "Meiryo", sans-serif;
+@theme {
+  --font-sans:
+    "Zen Kaku Gothic New", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+
+  /* Color Palette (docs/color-paret.md) */
+  --color-lime: #ebf213;
+  --color-leaf: #eef279;
+  --color-sand: #f2daac;
+  --color-crimson: #a60a0a;
+  --color-crimson-light: #e04848;
+
+  /* 本文の文字色。濃さは text-ink/70 のように透明度で付ける */
+  --color-ink: #111111;
 }
 
 html {
-	scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-	margin: 0;
-	width: 100%;
-	min-height: 100vh;
-	font-family: var(--font-sans);
-	font-weight: 400;
-	font-style: normal;
-	overflow-x: hidden;
-	font-size: 1.2rem;
-	background-image: url('/photos/bridge.jpg');
-	background-size: cover;
-	background-attachment: fixed;
-	background-position: center;
-	background-blend-mode: multiply;
-	background-color: rgba(238, 242, 121, 0.2); 
-
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+  overflow-x: hidden;
+  font-size: 16px;
+  color: var(--color-ink);
+  background-image: url("/photos/bridge.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-blend-mode: multiply;
+  background-color: rgba(238, 242, 121, 0.2);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-	width: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: rgba(0, 0, 0, 0.1);
-}
-
-::-webkit-scrollbar-thumb {
-	background: linear-gradient(180deg, #a60a0a, #3f4ea6);
-	border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: linear-gradient(180deg, #8b0000, #2f3e96);
-}
-
-/* Selection Style */
 ::selection {
-	background: rgba(166, 10, 10, 0.3);
-	color: #333;
+  background: rgba(166, 10, 10, 0.2);
 }
 
-
+/* Markdown Content: 生成される要素にクラスを付けられないのでここで当てる */
 .markdown-content h2 {
-	color: #0D0D0D;
-	font-size: clamp(1.2rem, 3vw, 1.5rem);
-	font-weight: bold;
-	margin-top: 1.5em;
-	margin-bottom: 0.75em;
-	padding-bottom: 0.5em;
-	border-bottom: 2px solid rgba(166, 10, 10, 0.5);
-	display: inline-block;
+  @apply mt-7 mb-1.5 text-[0.95rem] font-bold first:mt-0;
 }
 
 .markdown-content h3 {
-	color: #0D0D0D;
-	font-weight: 600;
-	margin-top: 1.25em;
-	margin-bottom: 0.5em;
+  @apply mt-5 mb-1.5 font-semibold;
+}
+
+.markdown-content p,
+.markdown-content li {
+  @apply text-base leading-[1.85] text-ink/70;
 }
 
 .markdown-content p {
-	color: #333333;
-	font-size: clamp(0.95rem, 2vw, 1.1rem);
-	line-height: 1.8;
-	margin-bottom: 1em;
+  @apply mb-4 last:mb-0;
 }
 
 .markdown-content ul,
 .markdown-content ol {
-	margin-left: 1.5em;
-	margin-bottom: 1.5em;
-	color: #333333;
-}
-
-.markdown-content li {
-	margin-bottom: 0.5em;
-	font-size: clamp(0.95rem, 2vw, 1.1rem);
-	line-height: 1.6;
-}
-
-.markdown-content li strong {
-	color: #A60A0A;
-	font-weight: 600;
+  @apply mb-5 ml-5;
 }
 
 .markdown-content a {
-	color: #A60A0A;
-	text-decoration: none;
-	font-weight: 500;
-	position: relative;
-	transition: color 0.2s ease;
-}
-
-.markdown-content a:hover {
-	color: #A60A0A;
-	text-decoration: underline;
-}
-
-.markdown-content a::after {
-	content: '';
-	position: absolute;
-	bottom: -2px;
-	left: 0;
-	width: 0;
-	height: 2px;
-	background-color: rgba(235, 242, 19, 0.5);
-	transition: width 0.2s ease;
-}
-
-.markdown-content a:hover::after {
-	width: 100%;
+  @apply underline decoration-ink/10 underline-offset-4 transition-colors hover:decoration-current;
 }
 
 .markdown-content code {
-	background-color: rgba(235, 242, 19, 0.08);
-	color: #A60A0A;
-	padding: 0.2em 0.4em;
-	border-radius: 4px;
-	font-family: 'Courier New', monospace;
-	font-size: 0.9em;
+  @apply rounded bg-ink/5 px-1.5 py-0.5 font-mono text-[0.88em];
 }
 
 .markdown-content blockquote {
-	border-left: 4px solid #A60A0A;
-	padding-left: 1em;
-	margin-left: 0;
-	margin-right: 0;
-	margin-bottom: 1.5em;
-	color: #555555;
-	font-style: italic;
+  @apply mb-5 border-l-2 border-ink/10 pl-4 text-ink/50;
+}
+
+.markdown-content .video-embed {
+  @apply my-6 aspect-video w-full overflow-hidden rounded-lg bg-ink/5;
+}
+
+.markdown-content .video-embed iframe {
+  @apply block size-full border-0;
+}
+
+.markdown-content img {
+  @apply my-6 block h-auto max-w-full rounded-lg;
 }
 
 .markdown-content hr {
-	border: none;
-	height: 1px;
-	background: linear-gradient(to right, transparent, rgba(166, 10, 10, 0.4), transparent);
-	margin: 2em 0;
+  @apply my-7 h-px border-none bg-ink/10;
 }

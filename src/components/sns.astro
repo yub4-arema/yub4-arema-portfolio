@@ -1,50 +1,47 @@
 ---
-const {sns, id, icon, bgColor, href, idColor} = Astro.props;
+interface Props {
+  name: string;
+  account: string;
+  href: string;
+  icon?: string;
+  bg: string;
+}
+
+const { name, account, href, icon, bg } = Astro.props;
 ---
 
 <a
   href={href}
-  class="m-2 rounded-lg flex items-center overflow-hidden transition-all duration-300 hover:scale-110 group"
-  style={`background-color: ${bgColor};`}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${name} (${account})`}
+  title={`${name} ${account}`}
+  class="sns-icon-link"
+  style={`background-color: ${bg};`}
 >
-  <!-- アイコンの余白を個別に調整 -->
-  <img src={icon} alt={`${sns} icon`} class="h-[5vw] max-h-[2rem] m-2 z-10"/>
-  
-  <!-- ID部分：最初は幅0で見えなくしておく -->
-  <span class="sns-id" style={`color: ${idColor};`}>{id}</span>
+  <img src={icon} alt="" class="sns-icon" />
 </a>
 
 <style>
-  .sns-id {
-    display: inline-block;
-    white-space: nowrap; /* 改行を防ぐ */
-    max-width: 0;        /* 最初は幅ゼロ */
-    opacity: 0;          /* 最初は透明 */
-    transform: translateX(-4px);
-    transition:
-      max-width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.5s ease,
-      transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      padding 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      margin 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-    font-weight: bold;
-    font-size: clamp(0.7rem, 1.5vw, 1rem);
+  .sns-icon-link {
+    margin: 0.35rem;
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: filter 0.15s ease;
   }
 
-  /* 親の a タグがホバーされた時 (group-hover) */
-  a:hover .sns-id {   
-    max-width: 12rem;  /* 十分大きい値にして滑らかに拡張 */
-    opacity: 1;
-    margin-right: 1rem;  /* 出てきた時の右余白 */
-    padding-left: 0.5rem;
-    transform: translateX(0);
+  .sns-icon-link:hover,
+  .sns-icon-link:focus-visible {
+    filter: brightness(0.9);
   }
-  
-  /* 背景をさらに「ぬるっ」とさせたい場合、hover時のaタグ自体に transition を追加 */
-  a {
-    transition:
-      transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      background-color 0.7s ease;
-    will-change: transform;
+
+  .sns-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
   }
 </style>

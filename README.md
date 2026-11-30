@@ -1,46 +1,60 @@
-# Astro Starter Kit: Basics
+# yub4-arema Portfolio
+
+湯葉あれま (`@yub4-arema`) の個人ポートフォリオサイトです。Astro + Tailwind CSS v4 で構築し、Vercel にデプロイしています。
+
+## 技術スタック
+
+- **Framework:** Astro 5
+- **Styling:** Tailwind CSS v4
+- **Linter / Formatter:** oxlint / oxfmt
+- **Toolchain:** [proto](https://moonrepo.dev/proto) (`.prototools` で Node.js / pnpm のバージョンを管理)
+- **Hosting:** Vercel (`api/articles.js` は Vercel Function として動作)
+
+## コマンド
 
 ```sh
-npm create astro@latest -- --template basics
+pnpm install      # 依存パッケージのインストール
+pnpm dev          # 開発サーバーを起動 (localhost:4321)
+pnpm build        # 本番ビルド (dist/ に出力)
+pnpm preview      # ビルド結果のローカルプレビュー
+pnpm lint         # oxlint による静的チェック (--deny-warnings)
+pnpm fmt          # oxfmt でコードを整形
+pnpm fmt:check    # フォーマット済みか確認
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## 構成
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+  pages/
+    index.astro             トップページ
+    articles/index.astro    記事一覧ページ (サービス別フィルタ対応)
+    works/[slug].astro      作品の詳細ページ
+  components/               各セクションのコンポーネント
+  content/                  Markdown ベースのコンテンツ (スキーマ: src/content.config.ts)
+    profile.md              プロフィール (frontmatter: Hero/フッター、本文: About Me)
+    sns.md                  自分の SNS (Hero のアイコンとフッター)
+    links.md                ほかの人の個人サイト (Links)
+    works/*.md              作品 (1作品 = 1ファイル)
+    favorites/*.md          好きなもの (1分類 = 1ファイル)
+    timeline/*.md           経歴 (date 昇順)
+  lib/
+    content.ts              profile / sns / links / timeline の取得ヘルパー
+    articles.ts             Zenn / note / Sizu.me の RSS 取得
+    articleRow.ts           記事行の描画共通モジュール
+    youtube.ts              YouTube URL 解析・Markdown 埋め込みプラグイン
+  styles/global.css         Tailwind @theme と Markdown 用スタイル
+api/articles.js             公開後の記事一覧を最新化するための Vercel Function
+public/                     静的アセット (アイコン・画像など)
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## コンテンツの更新
 
-## 🧞 Commands
+サイトの表示内容はすべて `src/content/` 配下の Markdown ファイルで管理しています。
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **プロフィール / About Me:** `src/content/profile.md` の frontmatter と本文を編集します
+- **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
+- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
+- **作品 (Works):** `src/content/works/<slug>.md` を追加します (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
+- **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
+- **経歴 (Timeline):** `src/content/timeline/<date>.md` を追加します (`date` の昇順で表示)
