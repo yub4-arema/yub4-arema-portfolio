@@ -2,40 +2,40 @@
 import Layout from "../layouts/Layout.astro";
 import Sns from "../components/sns.astro";
 import Links from "../components/Links.astro";
-import { siteLinks } from "../data/links";
 import Footer from "../components/Footer.astro";
-import AboutMe from "./aboutme/about_me.md";
 import Work from "../components/work.astro";
 import TimelineItem from "../components/Timeline.astro";
 import Article from "../components/Article.astro";
 import Favorites from "../components/Favorites.astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import { getAllArticles } from "../lib/articles";
+import {
+    getFriendSites,
+    getProfile,
+    getSnsLinks,
+    getTimeline,
+} from "../lib/content";
 
-const timelineData = [
-    {
-        date: "2006-09",
-        title: "爆誕",
-        content: "最初に話した言葉は天上天下唯我独尊.",
-    },
-    {
-        date: "2022-04",
-        title: "都立新宿高等学校入学",
-        content:
-            "弓道部は半年で幽霊と化す.放送部に染まり、癒着先の生徒会に染まる.",
-    },
-    {
-        date: "2025-04",
-        title: "電気通信大学入学",
-        content: "電気通信大学一類に入学,あとteam411に加入",
-    },
-];
+const profile = await getProfile();
+const { Content: AboutMe } = await render(profile);
 
-// アイコンがあるものだけ Hero に並べる。全部の一覧はページ下の Links
-const heroLinks = siteLinks.filter((link) => link.icon);
+const timeline = await Promise.all(
+    (await getTimeline()).map(async (entry) => ({
+        ...entry.data,
+        Content: (await render(entry)).Content,
+    })),
+);
+
+// アイコンがあるものだけ Hero に並べる
+const heroLinks = (await getSnsLinks()).filter((link) => link.icon);
+const hasFriendSites = (await getFriendSites()).length > 0;
 
 const works = (await getCollection("works")).toSorted(
     (a, b) => a.data.order - b.data.order,
+);
+
+const hasFavorites = (await getCollection("favorites")).some(
+    (entry) => entry.data.items.length > 0,
 );
 
 // ページ下部のクライアント側スクリプトの件数とそろえる
@@ -54,15 +54,15 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
             <div class="hero-intro">
                 <div class="hero-avatar-container">
                     <img
-                        src="/photos/iconpin.png"
+                        src={profile.data.avatar}
                         class="hero-avatar"
-                        alt="湯葉あれまのアイコン"
+                        alt={`${profile.data.name}のアイコン`}
                     />
                 </div>
                 <div class="hero-sentence">
-                    <h1 class="hero-name">湯葉あれま</h1>
-                    <p class="hero-id">@yub4-arema</p>
-                    <p class="hero-tagline">プログラミングができなくてぇ...</p>
+                    <h1 class="hero-name">{profile.data.name}</h1>
+                    <p class="hero-id">{profile.data.handle}</p>
+                    <p class="hero-tagline">{profile.data.tagline}</p>
                 </div>
             </div>
             <div class="hero-sns">
@@ -130,35 +130,41 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                 </a>
             </section>
 
-            <section>
-                <h2 class={subSectionTitle}>好きなもの</h2>
-                <Favorites />
-            </section>
+            {hasFavorites && (
+                <section>
+                    <h2 class={subSectionTitle}>好きなもの</h2>
+                    <Favorites />
+                </section>
+            )}
 
             <div
                 class="grid items-start gap-[clamp(3rem,6vw,4.5rem)] md:grid-cols-2 md:gap-x-[clamp(2.5rem,6vw,5rem)]"
             >
                 <section>
                     <h2 class={subSectionTitle}>About Me</h2>
-                    <AboutMe />
+                    <div class="markdown-content">
+                        <AboutMe />
+                    </div>
                 </section>
 
                 <section>
                     <h2 class={subSectionTitle}>Timeline</h2>
                     <ol class="m-0 list-none p-0">
-                        {timelineData.map(({ date, title, content }) => (
+                        {timeline.map(({ date, title, Content }) => (
                             <TimelineItem date={date} title={title}>
-                                {content}
+                                <Content />
                             </TimelineItem>
                         ))}
                     </ol>
                 </section>
             </div>
 
-            <section>
-                <h2 class={subSectionTitle}>Links</h2>
-                <Links />
-            </section>
+            {hasFriendSites && (
+                <section>
+                    <h2 class={subSectionTitle}>Links</h2>
+                    <Links />
+                </section>
+            )}
         </div>
 
         <Footer />

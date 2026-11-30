@@ -1,8 +1,9 @@
 ---
-import { siteLinks } from "../data/links";
+import { getProfile, getSnsLinks } from "../lib/content";
 
 const year = new Date().getFullYear();
-const links = siteLinks.map(({ name, href }) => ({ label: name, href }));
+const profile = (await getProfile()).data;
+const links = (await getSnsLinks()).map(({ name, href }) => ({ label: name, href }));
 ---
 
 <footer class="mx-auto mt-12 max-w-[1040px] border-t border-ink/10 px-2 pt-7 pb-10 sm:mt-18">
@@ -10,9 +11,9 @@ const links = siteLinks.map(({ name, href }) => ({ label: name, href }));
     class="flex flex-col items-center gap-x-6 gap-y-4 text-center text-sm text-ink/50 sm:flex-row sm:flex-wrap sm:justify-between sm:text-left"
   >
     <div class="flex items-center gap-2">
-      <span class="font-bold text-ink">湯葉あれま</span>
+      <span class="font-bold text-ink">{profile.name}</span>
       <span class="opacity-45">·</span>
-      <span>@yub4-arema</span>
+      <span>{profile.handle}</span>
     </div>
 
     <nav class="flex flex-wrap items-center gap-4.5" aria-label="SNSリンク">

@@ -1,8 +1,11 @@
 ---
-layout: ../../layouts/Layout.astro
+name: 湯葉あれま
+handle: "@yub4-arema"
+tagline: プログラミングができなくてぇ...
+avatar: /photos/iconpin.png
 ---
 
-<div class="markdown-content">
+<!-- ここから下が About Me の本文 -->
 
 ## 所属
 
@@ -19,5 +22,3 @@ R6Sや第五人格ってゲームが好きです。
 ## 技術スタック
 
 webフロント系を中心に勉強中です！！
-
-</div>
