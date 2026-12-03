@@ -1,0 +1,17 @@
+---
+interface Props {
+  svg: string;
+  class?: string;
+}
+
+const { svg, class: className = "size-4" } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex shrink-0 items-center justify-center [&>svg]:size-full",
+    className,
+  ]}
+  aria-hidden="true"
+  set:html={svg}
+/>

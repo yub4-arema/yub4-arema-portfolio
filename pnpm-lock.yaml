@@ -172,6 +172,9 @@ importers:
       astro:
         specifier: ^5.16.4
         version: 5.18.2(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.69.0)(typescript@5.9.3)
+      lucide-static:
+        specifier: ^1.85.0
+        version: 1.85.0
       tailwindcss:
         specifier: ^4.1.18
         version: 4.3.5
@@ -1681,6 +1684,9 @@ packages:
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
+
+  lucide-static@1.85.0:
+    resolution: {integrity: sha512-xDHdPDFEPWlgdMyA0molkUwcqZQMo5mTO0TTAMa1gymr3VeGs7LMZjwrsIDwP4yUAqYuImaOyN0t1Ek54+HusQ==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -3537,6 +3543,8 @@ snapshots:
   longest-streak@3.1.0: {}
 
   lru-cache@11.5.4: {}
+
+  lucide-static@1.85.0: {}
 
   magic-string@0.30.21:
     dependencies:

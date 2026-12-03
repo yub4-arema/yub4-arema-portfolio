@@ -1,24 +1,11 @@
 ---
 name: 湯葉あれま
 handle: "@yub4-arema"
-tagline: プログラミングができなくてぇ...
+tagline: プログラミングができない
 avatar: /photos/iconpin.png
+# Hero の肩書の下に並ぶ。href があればリンクになる
+affiliation:
+  - name: 電気通信大学 情報理工学域 Ⅰ類
+  - name: ベンチャー工房 帰属 team411
+    href: https://team411.net
 ---
-
-<!-- ここから下が About Me の本文 -->
-
-## 所属
-
-電気通信大学 情報理工学域 Ⅰ類  
-[ベンチャー工房 帰属 team411](https://team411.net)  
-etc...
-
-## 趣味・興味
-
-漫画読むよ  
-R6Sや第五人格ってゲームが好きです。  
-プログラミング初心者すぎて趣味とか言えるレベルじゃない。
-
-## 技術スタック
-
-webフロント系を中心に勉強中です！！

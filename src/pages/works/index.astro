@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import { ArrowLeft } from "lucide-static";
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Work from "../../components/work.astro";
+import Footer from "../../components/Footer.astro";
+
+const works = (await getCollection("works")).toSorted(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout>
+  <main
+    class="min-h-screen bg-white px-[clamp(1.25rem,4vw,2.5rem)] pt-[clamp(2.5rem,6vw,4.5rem)] text-ink"
+  >
+    <div class="mx-auto max-w-[1040px]">
+      <nav>
+        <a
+          class="inline-flex items-center gap-1.5 text-sm text-ink/70 no-underline hover:text-ink"
+          href="/"
+        >
+          <Icon svg={ArrowLeft} class="size-4" />
+          トップへ戻る
+        </a>
+      </nav>
+
+      <header class="mt-10 mb-8">
+        <h1 class="m-0 text-[clamp(1.6rem,4vw,2rem)] font-bold">Works</h1>
+      </header>
+
+      <section class="flex flex-col gap-8">
+        {
+          works.map(({ id, data }) => (
+            <Work
+              slug={id}
+              title={data.title}
+              summary={data.summary}
+              image={data.image}
+              tags={data.tags}
+            />
+          ))
+        }
+      </section>
+
+      <Footer />
+    </div>
+  </main>
+</Layout>

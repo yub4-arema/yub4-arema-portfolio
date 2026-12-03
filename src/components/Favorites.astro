@@ -1,16 +1,35 @@
 ---
 import { getCollection, render } from "astro:content";
+import { fetchAnilistCovers } from "../lib/anilist";
+import { youtubeId } from "../lib/youtube";
+
+const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
+const anilistCovers = await fetchAnilistCovers(
+  entries.flatMap((entry) => entry.data.items.flatMap((item) => item.anilist ?? [])),
+);
+
+// image が無い項目は、AniList の表紙か YouTube のサムネを使う
+const withImage = (item: { href?: string; image?: string; anilist?: number }) => {
+  if (item.image) return item;
+  const cover = item.anilist ? anilistCovers.get(item.anilist) : undefined;
+  if (cover) return { ...item, image: cover };
+  const id = item.href ? youtubeId(item.href) : undefined;
+  return id ? { ...item, image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : item;
+};
 
 // 分類は src/content/favorites/*.md から作る。items が空の分類は出さない
 const categories = await Promise.all(
-  (await getCollection("favorites"))
-    .filter((entry) => entry.data.items.length > 0)
+  entries
     .toSorted((a, b) => a.data.order - b.data.order)
     .map(async (entry) => {
       // HTML コメントだけの本文は「本文なし」として扱う
       const hasBody = Boolean(entry.body?.replaceAll(/<!--[\s\S]*?-->/g, "").trim());
       const { Content } = await render(entry);
-      return { ...entry.data, Content: hasBody ? Content : undefined };
+      return {
+        ...entry.data,
+        items: entry.data.items.map(withImage),
+        Content: hasBody ? Content : undefined,
+      };
     }),
 );
 

@@ -41,14 +41,17 @@ const favorites = defineCollection({
           sub: z.string().optional(),
           // public/ からのパス (例: /photos/favorites/xxx.jpg)
           image: z.string().optional(),
+          // 押すと別タブで開くリンク先。無ければリンクにならない
           href: z.string().url().optional(),
+          // AniList の漫画 ID (anilist.co/manga/<ID>)。image が無ければ、その表紙を使う
+          anilist: z.number().int().optional(),
         }),
       )
       .default([]),
   }),
 });
 
-// プロフィール。frontmatter が Hero とフッター、本文が About Me になる
+// プロフィール。frontmatter が Hero とフッターになる
 const profile = defineCollection({
   loader: glob({ pattern: "profile.md", base: "./src/content" }),
   schema: z.object({
@@ -57,6 +60,8 @@ const profile = defineCollection({
     tagline: z.string(),
     // public/ からのパス
     avatar: z.string(),
+    // 所属。Hero の肩書の下に出る
+    affiliation: z.array(z.object({ name: z.string(), href: z.string().url().optional() })).default([]),
   }),
 });
 

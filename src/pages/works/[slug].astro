@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
+import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-static";
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
 import Footer from "../../components/Footer.astro";
 import { youtubeId } from "../../lib/youtube";
 
@@ -35,8 +37,12 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
   >
     <article class="mx-auto max-w-[880px]">
       <nav>
-        <a class="text-sm text-ink/70 no-underline hover:text-ink" href="/#works">
-          ← Works へ戻る
+        <a
+          class="inline-flex items-center gap-1.5 text-sm text-ink/70 no-underline hover:text-ink"
+          href="/#works"
+        >
+          <Icon svg={ArrowLeft} class="size-4" />
+          Works へ戻る
         </a>
       </nav>
 
@@ -52,18 +58,20 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
                 <a
                   href={url}
                   {...external}
-                  class="rounded-full bg-ink px-5 py-2 text-sm font-bold text-white no-underline hover:bg-ink/80"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-sm font-bold text-white no-underline hover:bg-ink/80"
                 >
-                  サイトを開く ↗
+                  サイトを開く
+                  <Icon svg={ExternalLink} class="size-4" />
                 </a>
               )}
               {extraLinks.map(({ url, label }) => (
                 <a
                   href={url}
                   {...external}
-                  class="rounded-full border border-ink/15 px-5 py-2 text-sm font-bold text-ink no-underline hover:border-ink/40"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-5 py-2 text-sm font-bold text-ink no-underline hover:border-ink/40"
                 >
-                  {label} ↗
+                  {label}
+                  <Icon svg={ArrowUpRight} class="size-4" />
                 </a>
               ))}
             </div>

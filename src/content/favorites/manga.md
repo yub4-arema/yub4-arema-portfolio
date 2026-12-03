@@ -2,18 +2,33 @@
 title: 漫画
 display: covers
 order: 1
-# TODO: 仮の行。実際の作品に置き換える
 items:
-  - title: 漫画タイトル1
-  - title: 漫画タイトル2
-  - title: 漫画タイトル3
-  - title: 漫画タイトル4
-  - title: 漫画タイトル5
+  - title: ワールドトリガー
+    sub: 葦原大介
+    href: https://worldtrigger.info/
+    anilist: 78151
+  - title: 学園アイドルマスター GOLD RUSH
+    sub: 沖乃ゆう / 猪ノ谷言葉
+    href: https://championcross.jp/series/f67370b40ec1a
+    anilist: 177498
+  - title: ルックバック
+    sub: 藤本タツキ
+    href: https://shonenjumpplus.com/episode/3269754496401369355
+    anilist: 136807
+  - title: 少年のアビス
+    sub: 峰浪りょう
+    href: https://bookwalker.jp/series/472636/
+    anilist: 116186
+  - title: ここは今から倫理です。
+    sub: 雨瀬シオリ
+    href: https://bookwalker.jp/series/468643/
+    anilist: 104780
   # 例:
   # - title: 作品名
   #   sub: 作者名
   #   image: /photos/favorites/xxx.jpg
   #   href: https://...
+  #   anilist: 12345  # anilist.co/manga/<ID> の数字。表紙を自動で出す
 ---
 
 <!-- ここに書いた文章は見出しの下に一言として出る。不要なら空のままでよい -->
