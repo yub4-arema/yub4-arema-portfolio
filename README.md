@@ -32,7 +32,7 @@ src/
     works/[slug].astro      作品の詳細ページ
   components/               各セクションのコンポーネント
   content/                  Markdown ベースのコンテンツ (スキーマ: src/content.config.ts)
-    profile.md              プロフィール (frontmatter: Hero/フッター、本文: About Me)
+    profile.md              プロフィール (frontmatter: Hero/フッター、本文は未使用)
     sns.md                  自分の SNS (Hero のアイコンとフッター)
     links.md                ほかの人の個人サイト (Links)
     timeline.md             経歴 (date 昇順)
@@ -52,7 +52,7 @@ public/                     静的アセット (アイコン・画像など)
 
 サイトの表示内容はすべて `src/content/` 配下の Markdown ファイルで管理しています。
 
-- **プロフィール / About Me:** `src/content/profile.md` の frontmatter と本文を編集します
+- **プロフィール:** `src/content/profile.md` の frontmatter を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
 - **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
 - **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)

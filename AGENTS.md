@@ -40,10 +40,13 @@ src/
   lib/
     content.ts              profile / sns / links / timeline の取得ヘルパー
     articles.ts             Zenn / note / Sizu.me の RSS をビルド時に取得
+    anilist.ts              AniList から漫画の表紙をビルド時に取得 (失敗してもビルドは止めない)
     articleRow.ts           記事1行のクラスと DOM 生成。サーバー側とクライアント側で共有
     youtube.ts              YouTube URL の解析と Markdown 内の埋め込み (remark プラグイン)
   styles/global.css         Tailwind の @theme と Markdown 用スタイル
 api/articles.js             Vercel Function。公開後も記事一覧を最新にするために使う
+docs/color-paret.md         配色メモ。色を足すときは global.css の @theme と揃える
+.claude/settings.json       Claude Code の権限設定 (pnpm の確認コマンドは許可、npm / npx / yarn は拒否)
 ```
 
 ### よくある作業
@@ -76,5 +79,6 @@ api/articles.js             Vercel Function。公開後も記事一覧を最新�
 
 ## Git
 
-- `main` に直接 push しない。ブランチを切って PR を出す (Vercel は `main` を本番にデプロイする)
+- 基本はブランチを切って PR を出す。Vercel は `main` を本番にデプロイする
+- `main` への直接 push は、ユーザーが「main に push していい」「デプロイして」と明示したときだけ行う。指示がなければ PR にする
 - コミットメッセージは `feat:` / `fix:` / `style:` / `chore:` / `ci:` などの接頭辞 + 日本語
