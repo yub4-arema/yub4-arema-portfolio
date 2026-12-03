@@ -1,5 +1,7 @@
 ---
+import { ArrowLeft } from "lucide-static";
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
 import Article from "../../components/Article.astro";
 import Footer from "../../components/Footer.astro";
 import { getAllArticles } from "../../lib/articles";
@@ -20,8 +22,12 @@ const filters = [
   >
     <div class="mx-auto max-w-[720px]">
       <nav>
-        <a class="text-sm text-ink/70 no-underline hover:text-ink" href="/">
-          ← トップへ戻る
+        <a
+          class="inline-flex items-center gap-1.5 text-sm text-ink/70 no-underline hover:text-ink"
+          href="/"
+        >
+          <Icon svg={ArrowLeft} class="size-4" />
+          トップへ戻る
         </a>
       </nav>
 

@@ -3,11 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import Sns from "../components/sns.astro";
 import Links from "../components/Links.astro";
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
 import Work from "../components/work.astro";
+import { ArrowRight, ChevronDown } from "lucide-static";
 import TimelineItem from "../components/Timeline.astro";
 import Article from "../components/Article.astro";
 import Favorites from "../components/Favorites.astro";
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import { getAllArticles } from "../lib/articles";
 import {
     getFriendSites,
@@ -17,7 +19,6 @@ import {
 } from "../lib/content";
 
 const profile = await getProfile();
-const { Content: AboutMe } = await render(profile);
 
 const timeline = await getTimeline();
 
@@ -25,9 +26,11 @@ const timeline = await getTimeline();
 const heroLinks = (await getSnsLinks()).filter((link) => link.icon);
 const hasFriendSites = (await getFriendSites()).length > 0;
 
+const FEATURED_WORK_COUNT = 3;
 const works = (await getCollection("works")).toSorted(
     (a, b) => a.data.order - b.data.order,
 );
+const featuredWorks = works.slice(0, FEATURED_WORK_COUNT);
 
 const hasFavorites = (await getCollection("favorites")).some(
     (entry) => entry.data.items.length > 0,
@@ -58,6 +61,17 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                     <h1 class="hero-name">{profile.data.name}</h1>
                     <p class="hero-id">{profile.data.handle}</p>
                     <p class="hero-tagline">{profile.data.tagline}</p>
+                    {profile.data.affiliation.length > 0 && (
+                        <p class="hero-affiliation">
+                            {profile.data.affiliation.map(({ name, href }) =>
+                                href ? (
+                                    <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+                                ) : (
+                                    <span>{name}</span>
+                                ),
+                            )}
+                        </p>
+                    )}
                 </div>
             </div>
             <div class="hero-sns">
@@ -70,7 +84,8 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
             class="scroll-cue"
             aria-label="コンテンツへスクロール"
         >
-            <span class="scroll-cue-label">下もあるよ！！！</span>
+            <span class="scroll-cue-label">Scroll</span>
+            <Icon svg={ChevronDown} class="size-3.5" />
         </a>
     </header>
 
@@ -89,8 +104,8 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
         >
             <section id="works">
                 <h2 class={sectionTitle}>Works</h2>
-                <div class="flex flex-col gap-[clamp(3rem,6vw,5rem)]">
-                    {works.map(({ id, data }) => (
+                <div class="flex flex-col gap-8">
+                    {featuredWorks.map(({ id, data }) => (
                         <Work
                             slug={id}
                             title={data.title}
@@ -100,6 +115,15 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                         />
                     ))}
                 </div>
+                {works.length > FEATURED_WORK_COUNT && (
+                    <a
+                        class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold no-underline hover:underline hover:underline-offset-4"
+                        href="/works/"
+                    >
+                        すべての作品
+                        <Icon svg={ArrowRight} class="size-4" />
+                    </a>
+                )}
             </section>
 
             <section>
@@ -118,41 +142,31 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                     ))}
                 </div>
                 <a
-                    class="mt-6 inline-block text-sm font-bold no-underline hover:underline hover:underline-offset-4"
+                    class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold no-underline hover:underline hover:underline-offset-4"
                     href="/articles/"
                 >
-                    すべての記事 →
+                    すべての記事
+                    <Icon svg={ArrowRight} class="size-4" />
                 </a>
             </section>
 
             {hasFavorites && (
                 <section>
-                    <h2 class={subSectionTitle}>好きなもの</h2>
+                    <h2 class={subSectionTitle}>Favorites</h2>
                     <Favorites />
                 </section>
             )}
 
-            <div
-                class="grid items-start gap-[clamp(3rem,6vw,4.5rem)] md:grid-cols-2 md:gap-x-[clamp(2.5rem,6vw,5rem)]"
-            >
-                <section>
-                    <h2 class={subSectionTitle}>About Me</h2>
-                    <div class="markdown-content">
-                        <AboutMe />
-                    </div>
-                </section>
-
-                <section>
-                    <h2 class={subSectionTitle}>Timeline</h2>
-                    <ol class="m-0 list-none p-0">
-                        {timeline.map(({ date, title, content }) => (
-                            <TimelineItem date={date} title={title}>
-                                {content}
-                            </TimelineItem>
-                        ))}
-                    </ol>
-                </section>
-            </div>
+            <section>
+                <h2 class={subSectionTitle}>Timeline</h2>
+                <ol class="m-0 list-none p-0">
+                    {timeline.map(({ date, title, content }) => (
+                        <TimelineItem date={date} title={title}>
+                            {content}
+                        </TimelineItem>
+                    ))}
+                </ol>
+            </section>
 
             {hasFriendSites && (
                 <section>
@@ -293,6 +307,21 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
             color: #1f1f1f;
         }
 
+        .hero-affiliation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.1rem 1rem;
+            margin: 0.6rem 0 0 0;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .hero-affiliation a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         /* Scroll Cue */
         .scroll-cue {
             position: absolute;
@@ -300,23 +329,26 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.15rem;
+            padding: 0.4rem 1.1rem;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.55);
             text-decoration: none;
-            color: rgba(20, 20, 20, 0.72);
+            color: rgba(13, 13, 13, 0.8);
             transition:
-                opacity 0.25s ease,
+                background-color 0.25s ease,
                 transform 0.25s ease;
         }
 
         .scroll-cue:hover {
-            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.8);
             transform: translateY(3px);
         }
 
         .scroll-cue-label {
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.24em;
+            letter-spacing: 0.14em;
         }
 
         @media (max-width: 960px) {

@@ -2,14 +2,14 @@
 title: 25_bot
 summary: UEC25生のtwitter投稿を取得するLLMと会話ができるbotです。
 image: /photos/works/25_bot.png
-url: https://25bot.vercel.app/
+url: https://25bot.yub4-arema.dev/
 # links:
 #   - url: https://github.com/yub4-arema/リポジトリ名   # → 「GitHub ↗」ボタン
 #   - url: https://youtu.be/動画ID
 #     label: 紹介動画                                    # 名前を変えたいときだけ
 # video: https://youtu.be/動画ID   # 書くとスクリーンショットの代わりに動画を一番上に出す
 # tags: [Next.js, Vercel]
-order: 1
+order: 4
 ---
 
 <!--
@@ -21,6 +21,8 @@ TODO: 作った理由・使った技術・工夫したところなどを書く
 
 UEC25生のtwitter投稿を取得して、それをもとにLLMと会話ができるbotです。
 直近の投稿やtwitterのポストを参考に回答します。
+今振り返ると、かなりグレーかつゴミで笑っている。
+無料のLLMのAPIサービスを漁りまくって比較するっていう楽しさがありました、
 
 「投稿」と「bot質問」の2つのタブがあります。
 

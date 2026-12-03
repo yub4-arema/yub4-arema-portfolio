@@ -1,4 +1,6 @@
 ---
+import { ArrowUpRight } from "lucide-static";
+import Icon from "./Icon.astro";
 import { getFriendSites } from "../lib/content";
 
 const friendSites = await getFriendSites();
@@ -26,7 +28,7 @@ const friendSites = await getFriendSites();
               {name[0]}
             </span>
           )}
-          <span class="min-w-0">
+          <span class="min-w-0 flex-1">
             <span class="block truncate font-bold group-hover:underline group-hover:underline-offset-4">
               {name}
             </span>
@@ -34,6 +36,10 @@ const friendSites = await getFriendSites();
               {description ?? new URL(href).host}
             </span>
           </span>
+          <Icon
+            svg={ArrowUpRight}
+            class="size-4 text-ink/30 transition-colors group-hover:text-ink/70"
+          />
         </a>
       </li>
     ))

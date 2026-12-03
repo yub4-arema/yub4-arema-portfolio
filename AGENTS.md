@@ -26,12 +26,12 @@ pnpm fmt:check        # 整形済みか確認
 ```
 src/
   pages/
-    index.astro             トップ。Hero → Works → Articles → 好きなもの → About/Timeline → Links
+    index.astro             トップ。Hero → Works → Articles → 好きなもの → Timeline → Links
     articles/index.astro    記事一覧 (サービスで絞り込み)
     works/[slug].astro      作品の解説ページ
   components/               各セクションの部品
   content/                  Markdown ベースのコンテンツ (スキーマは src/content.config.ts)
-    profile.md              プロフィール (frontmatter: Hero/フッター、本文: About Me)
+    profile.md              プロフィール (frontmatter: Hero の名前・肩書・所属、フッター)
     sns.md                  自分の SNS。Hero のアイコンとフッターで共有
     links.md                ほかの人の個人サイト (トップ最下部の Links)
     timeline.md             経歴 (date の昇順で並ぶ)
@@ -48,7 +48,7 @@ api/articles.js             Vercel Function。公開後も記事一覧を最新�
 
 ### よくある作業
 
-- **プロフィール / About Me を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン等) や本文を編集する
+- **プロフィール / 所属を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン・所属) を編集する
 - **作品を追加:** `src/content/works/_template.md` をコピーして `<slug>.md` を作る (`_` 始まりは除外される)。`/works/<slug>` とトップの Works に出る
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
 - **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない
@@ -61,7 +61,7 @@ api/articles.js             Vercel Function。公開後も記事一覧を最新�
 
 - Hero より下は**白背景のフラットなデザイン**。カード・枠・影・グラス表現・光る点・タイトル横の棒など、部品の存在を強調する装飾は付けない
 - 区切りは余白と細い線 (`border-ink/10`) で付ける。強調は位置・文字の大きさ・太さで付ける
-- 主役は Works と Articles。好きなもの・About・Timeline はそれより控えめにする
+- 主役は Works と Articles。好きなもの・Timeline はそれより控えめにする
 - ホバーで要素を拡大・移動・変形させない。下線や色が少し変わる程度にとどめる
 - 文字色は `text-ink` に透明度を付けて使い分ける (`text-ink/70` 本文、`text-ink/50` 補足)
 
