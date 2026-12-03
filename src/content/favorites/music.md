@@ -7,7 +7,7 @@ items:
     sub: Adeliae
     href: https://youtu.be/tO1GQGvwwQs?si=eT9a3x8cFuAGLoMd
   - title: ディア(DEAR) ft.初音ミク
-    sub: Giga  
+    sub: Giga
     href: https://youtu.be/Jki8Jxwt_k4?si=RlWVRPGEtim6W03P
   - title: 浮遊メモリー
     sub: ゆくえわっと

@@ -10,7 +10,7 @@ items:
     title: 電気通信大学入学
     content: 電気通信大学Ⅰ類 team411に加入
   - date: "2025-08"
-    title: U☆PoC～UECアイディア実証コンテスト～2025 
+    title: U☆PoC～UECアイディア実証コンテスト～2025
     content: 企業賞を受賞
   - date: "2026-08"
     title: U☆PoC～UECアイディア実証コンテスト～2026

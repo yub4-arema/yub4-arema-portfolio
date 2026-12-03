@@ -61,7 +61,9 @@ const profile = defineCollection({
     // public/ からのパス
     avatar: z.string(),
     // 所属。Hero の肩書の下に出る
-    affiliation: z.array(z.object({ name: z.string(), href: z.string().url().optional() })).default([]),
+    affiliation: z
+      .array(z.object({ name: z.string(), href: z.string().url().optional() }))
+      .default([]),
   }),
 });
 

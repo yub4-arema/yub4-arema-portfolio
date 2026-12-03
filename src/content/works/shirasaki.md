@@ -2,7 +2,7 @@
 title: 調咲トウフ
 summary: WAIT
 image: /photos/works/Shirasaki.png
-url:  https://shirasaki.yub4-arema.dev/         # 「サイトを開く」ボタン
+url: https://shirasaki.yub4-arema.dev/ # 「サイトを開く」ボタン
 # links:
 #   - url: https://github.com/yub4-arema/repo
 #   - url: https://youtu.be/動画ID
