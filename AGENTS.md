@@ -79,6 +79,6 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 
 ## Git
 
-- 基本はブランチを切って PR を出す。Vercel は `main` を本番にデプロイする
-- `main` への直接 push は、ユーザーが「main に push していい」「デプロイして」と明示したときだけ行う。指示がなければ PR にする
+- `main` に直接 push してよい。Vercel は `main` を本番にデプロイするので、push 前に `pnpm lint`・`pnpm fmt:check`・`pnpm build` を通す
+- ユーザーが PR を求めたときだけブランチを切って PR を出す
 - コミットメッセージは `feat:` / `fix:` / `style:` / `chore:` / `ci:` などの接頭辞 + 日本語
