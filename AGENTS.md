@@ -81,4 +81,5 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 
 - `main` に直接 push してよい。Vercel は `main` を本番にデプロイするので、push 前に `pnpm lint`・`pnpm fmt:check`・`pnpm build` を通す
 - ユーザーが PR を求めたときだけブランチを切って PR を出す
+- 作業が終わって確認が通ったら、確認を取らずにコミットして `main` に push する。毎回の作業でそうする
 - コミットメッセージは `feat:` / `fix:` / `style:` / `chore:` / `ci:` などの接頭辞 + 日本語
