@@ -2,7 +2,7 @@
 name: 湯葉あれま
 handle: "@yub4-arema"
 tagline: プログラミングができない
-avatar: /photos/iconpin.png
+avatar: /photos/iconpin.webp
 # Hero の肩書の下に並ぶ。href があればリンクになる
 affiliation:
   - name: 電気通信大学 情報理工学域 Ⅰ類
