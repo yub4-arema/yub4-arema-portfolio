@@ -4,7 +4,7 @@ import { fetchAnilistCovers } from "../lib/anilist";
 import { youtubeId } from "../lib/youtube";
 import FavoriteItems from "./FavoriteItems.astro";
 
-// 分類ごとに最初に見せる件数の既定値。残りは「もっと見る」の中に入る
+// 分類ごとに最初に見せる件数の既定値。超えた分は載せない
 const defaultLimit = { covers: 6, list: 10, gallery: 12 };
 
 const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
@@ -52,17 +52,6 @@ const categories = await Promise.all(
         )}
 
         <FavoriteItems display={display} items={items.slice(0, limit)} />
-        {items.length > limit && (
-          <details class="group mt-4">
-            <summary class="cursor-pointer list-none text-xs text-ink/50 hover:text-ink [&::-webkit-details-marker]:hidden">
-              <span class="group-open:hidden">もっと見る ({items.length - limit}件)</span>
-              <span class="hidden group-open:inline">閉じる</span>
-            </summary>
-            <div class="mt-4">
-              <FavoriteItems display={display} items={items.slice(limit)} />
-            </div>
-          </details>
-        )}
       </div>
     ))
   }
