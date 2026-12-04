@@ -33,8 +33,6 @@ const favorites = defineCollection({
     display: z.enum(["covers", "list", "gallery"]),
     // 分類の並び順。小さいほど上
     order: z.number().default(100),
-    // 載せる件数の上限。超えた分は載せない (先頭から数える)。省略時は display ごとの既定値
-    limit: z.number().int().positive().optional(),
     items: z
       .array(
         z.object({
