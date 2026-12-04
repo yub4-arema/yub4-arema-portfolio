@@ -18,7 +18,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #fff;
+  /* 引っ張ったときの余白。上端は Hero の色、下端は白 */
+  background: linear-gradient(to bottom, #cdd1b0 50%, #fff 50%);
 }
 
 html,
