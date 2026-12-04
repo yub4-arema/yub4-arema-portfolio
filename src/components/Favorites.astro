@@ -44,33 +44,7 @@ const categories = await Promise.all(
   {
     categories.map(({ title, display, items, limit, Content }) => (
       <div data-favorite-category data-limit={limit}>
-        <div class="mb-4 flex items-baseline gap-4">
-          <h3 class="m-0 text-[0.95rem] font-bold">{title}</h3>
-          {items.length > limit && (
-            <button
-              type="button"
-              hidden
-              data-favorite-reroll
-              aria-label="ランダムに選びなおす"
-              title="ランダムに選びなおす"
-              class="inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-ink/40 hover:text-ink"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-3.5"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
-            </button>
-          )}
-        </div>
+        <h3 class="m-0 mb-4 text-[0.95rem] font-bold">{title}</h3>
         {Content && (
           <div class="mb-4 text-sm leading-6 text-ink/70">
             <Content />
@@ -84,19 +58,11 @@ const categories = await Promise.all(
 </div>
 
 <script>
-  // 分類ごとに limit 件をランダムに選んで見せる。ボタンで選びなおす
-  const pick = (category: HTMLElement) => {
+  // 分類ごとに、開くたびに limit 件をランダムに選んで見せる
+  for (const category of document.querySelectorAll<HTMLElement>("[data-favorite-category]")) {
     const limit = Number(category.dataset.limit);
     const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
     const shown = new Set(items.toSorted(() => Math.random() - 0.5).slice(0, limit));
     for (const item of items) item.hidden = !shown.has(item);
-  };
-
-  for (const category of document.querySelectorAll<HTMLElement>("[data-favorite-category]")) {
-    const button = category.querySelector<HTMLButtonElement>("[data-favorite-reroll]");
-    if (!button) continue;
-    button.hidden = false;
-    pick(category);
-    button.addEventListener("click", () => pick(category));
   }
 </script>
