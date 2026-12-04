@@ -47,6 +47,7 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
 ---
 
 <Layout>
+    <div class="hero-wrap">
     <header class="hero-section">
         <div class="hero-card">
             <div class="hero-intro">
@@ -93,6 +94,7 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
         class="h-[clamp(6rem,12vw,10rem)] w-full bg-linear-to-b from-[rgba(230,230,230,0.28)] to-white"
         aria-hidden="true"
     >
+    </div>
     </div>
 
     <main
@@ -216,6 +218,24 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
     </script>
 
     <style>
+        /* 背景画像は Hero と下のグラデーション帯だけに敷く (ページ末尾に背景が出ないよう fixed にしない) */
+        .hero-wrap {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .hero-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image: url("/photos/bridge.jpg");
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: multiply;
+            background-color: rgba(238, 242, 121, 0.2);
+        }
+
         /* Hero Section — 既存のタイトルデザインの世界観を維持 */
         .hero-section {
             position: relative;
