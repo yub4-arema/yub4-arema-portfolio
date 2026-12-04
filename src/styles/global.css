@@ -28,12 +28,22 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   font-style: normal;
-  overflow-x: hidden;
   font-size: 16px;
   color: var(--color-ink);
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* 背景画像。background-attachment: fixed は iOS Safari で効かず画像が引き伸ばされるので、固定した疑似要素に置く */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-image: url("/photos/bridge.jpg");
   background-size: cover;
-  background-attachment: fixed;
   background-position: center;
   background-blend-mode: multiply;
   background-color: rgba(238, 242, 121, 0.2);
