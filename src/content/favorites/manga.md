@@ -25,9 +25,11 @@ items:
     anilist: 104780
   - title: そういう人もいる
     sub: 南十字明日菜 / 品田遊
+    href: https://comic-days.com/episode/12207421983951267889
     anilist: 201405
   - title: 死霊帝国レムリア
     sub: 尾瀬之高
+    href: https://manga.nicovideo.jp/comic/73319
     anilist: 212996
   # 例:
   # - title: 作品名
