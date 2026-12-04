@@ -4,6 +4,9 @@ import { fetchAnilistCovers } from "../lib/anilist";
 import { youtubeId } from "../lib/youtube";
 import FavoriteItems from "./FavoriteItems.astro";
 
+// 分類ごとに最初に見せる件数の既定値。超えた分は載せない
+const defaultLimit = { covers: 6, list: 10, gallery: 12 };
+
 const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
 const anilistCovers = await fetchAnilistCovers(
   entries.flatMap((entry) => entry.data.items.flatMap((item) => item.anilist ?? [])),
@@ -28,6 +31,7 @@ const categories = await Promise.all(
       const { Content } = await render(entry);
       return {
         ...entry.data,
+        limit: entry.data.limit ?? defaultLimit[entry.data.display],
         items: entry.data.items.map(withImage),
         Content: hasBody ? Content : undefined,
       };
@@ -38,18 +42,61 @@ const categories = await Promise.all(
 
 <div class="flex flex-col gap-12">
   {
-    categories.map(({ title, display, items, Content }) => (
-      <div>
-        <h3 class="m-0 mb-4 text-[0.95rem] font-bold">{title}</h3>
+    categories.map(({ title, display, items, limit, Content }) => (
+      <div data-favorite-category data-limit={limit}>
+        <div class="mb-4 flex items-baseline gap-4">
+          <h3 class="m-0 text-[0.95rem] font-bold">{title}</h3>
+          {items.length > limit && (
+            <button
+              type="button"
+              hidden
+              data-favorite-reroll
+              aria-label="ランダムに選びなおす"
+              title="ランダムに選びなおす"
+              class="inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-ink/40 hover:text-ink"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" />
+              </svg>
+            </button>
+          )}
+        </div>
         {Content && (
           <div class="mb-4 text-sm leading-6 text-ink/70">
             <Content />
           </div>
         )}
 
-        <FavoriteItems display={display} items={items} />
+        <FavoriteItems display={display} items={items} limit={limit} />
       </div>
     ))
   }
 </div>
 
+<script>
+  // 分類ごとに limit 件をランダムに選んで見せる。ボタンで選びなおす
+  const pick = (category: HTMLElement) => {
+    const limit = Number(category.dataset.limit);
+    const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
+    const shown = new Set(items.toSorted(() => Math.random() - 0.5).slice(0, limit));
+    for (const item of items) item.hidden = !shown.has(item);
+  };
+
+  for (const category of document.querySelectorAll<HTMLElement>("[data-favorite-category]")) {
+    const button = category.querySelector<HTMLButtonElement>("[data-favorite-reroll]");
+    if (!button) continue;
+    button.hidden = false;
+    pick(category);
+    button.addEventListener("click", () => pick(category));
+  }
+</script>

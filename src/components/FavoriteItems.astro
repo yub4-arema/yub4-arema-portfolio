@@ -2,9 +2,11 @@
 // 好きなものの項目を display ごとの見た目で並べる
 interface Props {
   display: "covers" | "list" | "gallery";
+  // 先頭から limit 件だけ最初に見せる。残りは hidden (スクリプトが選びなおす)
+  limit: number;
   items: { title: string; sub?: string; image?: string; href?: string }[];
 }
-const { display, items } = Astro.props;
+const { display, items, limit } = Astro.props;
 
 const linkAttrs = (href?: string) =>
   href ? { href, target: "_blank", rel: "noopener noreferrer" } : {};
@@ -12,10 +14,10 @@ const linkAttrs = (href?: string) =>
 
 {display === "covers" && (
   <ul class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible">
-    {items.map(({ title, sub, image, href }) => {
+    {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
       return (
-        <li class="w-28 shrink-0 sm:w-auto">
+        <li class="w-28 shrink-0 sm:w-auto" data-favorite-item hidden={index >= limit}>
           <Tag class="group block text-inherit no-underline" {...linkAttrs(href)}>
             {image ? (
               <img
@@ -40,10 +42,10 @@ const linkAttrs = (href?: string) =>
 
 {display === "list" && (
   <ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
-    {items.map(({ title, sub, image, href }) => {
+    {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
       return (
-        <li class="border-b border-ink/10">
+        <li class="border-b border-ink/10" data-favorite-item hidden={index >= limit}>
           <Tag
             class="group flex items-center gap-3 py-2.5 text-inherit no-underline"
             {...linkAttrs(href)}
@@ -73,10 +75,10 @@ const linkAttrs = (href?: string) =>
 
 {display === "gallery" && (
   <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4">
-    {items.map(({ title, sub, image, href }) => {
+    {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
       return (
-        <li>
+        <li data-favorite-item hidden={index >= limit}>
           <Tag class="block text-inherit no-underline" {...linkAttrs(href)}>
             {image ? (
               <img
