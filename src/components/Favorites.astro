@@ -5,7 +5,7 @@ import { youtubeId } from "../lib/youtube";
 import FavoriteItems from "./FavoriteItems.astro";
 
 // 分類ごとに最初に見せる件数の既定値。残りは「もっと見る」の中に入る
-const defaultLimit = { covers: 12, list: 10, gallery: 12 };
+const defaultLimit = { covers: 6, list: 10, gallery: 12 };
 
 const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
 const anilistCovers = await fetchAnilistCovers(
