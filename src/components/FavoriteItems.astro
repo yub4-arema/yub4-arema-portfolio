@@ -1,0 +1,99 @@
+---
+// 好きなものの項目を display ごとの見た目で並べる
+interface Props {
+  display: "covers" | "list" | "gallery";
+  items: { title: string; sub?: string; image?: string; href?: string }[];
+}
+const { display, items } = Astro.props;
+
+const linkAttrs = (href?: string) =>
+  href ? { href, target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+{display === "covers" && (
+  <ul class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible">
+    {items.map(({ title, sub, image, href }) => {
+      const Tag = href ? "a" : "div";
+      return (
+        <li class="w-28 shrink-0 sm:w-auto">
+          <Tag class="group block text-inherit no-underline" {...linkAttrs(href)}>
+            {image ? (
+              <img
+                src={image}
+                alt=""
+                class="block aspect-[2/3] w-full rounded-md object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div class="aspect-[2/3] w-full rounded-md bg-ink/[0.05]" />
+            )}
+            <p class="mt-2 mb-0 text-xs leading-5 text-ink/70 group-hover:text-ink">
+              {title}
+            </p>
+            {sub && <p class="m-0 text-xs leading-5 text-ink/50">{sub}</p>}
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+{display === "list" && (
+  <ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
+    {items.map(({ title, sub, image, href }) => {
+      const Tag = href ? "a" : "div";
+      return (
+        <li class="border-b border-ink/10">
+          <Tag
+            class="group flex items-center gap-3 py-2.5 text-inherit no-underline"
+            {...linkAttrs(href)}
+          >
+            {image ? (
+              <img
+                src={image}
+                alt=""
+                class="size-11 shrink-0 rounded object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div class="size-11 shrink-0 rounded bg-ink/[0.05]" />
+            )}
+            <div class="min-w-0">
+              <p class="m-0 truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">
+                {title}
+              </p>
+              {sub && <p class="m-0 truncate text-xs text-ink/50">{sub}</p>}
+            </div>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+{display === "gallery" && (
+  <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4">
+    {items.map(({ title, sub, image, href }) => {
+      const Tag = href ? "a" : "div";
+      return (
+        <li>
+          <Tag class="block text-inherit no-underline" {...linkAttrs(href)}>
+            {image ? (
+              <img
+                src={image}
+                alt={title}
+                class="block aspect-square w-full rounded-md object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div class="grid aspect-square w-full place-items-center rounded-md bg-ink/[0.05] text-xs text-ink/50">
+                {title}
+              </div>
+            )}
+            {sub && <p class="mt-1.5 mb-0 text-xs text-ink/50">{sub}</p>}
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+)}

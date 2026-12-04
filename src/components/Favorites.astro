@@ -2,6 +2,10 @@
 import { getCollection, render } from "astro:content";
 import { fetchAnilistCovers } from "../lib/anilist";
 import { youtubeId } from "../lib/youtube";
+import FavoriteItems from "./FavoriteItems.astro";
+
+// 分類ごとに最初に見せる件数の既定値。残りは「もっと見る」の中に入る
+const defaultLimit = { covers: 12, list: 10, gallery: 12 };
 
 const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
 const anilistCovers = await fetchAnilistCovers(
@@ -27,19 +31,18 @@ const categories = await Promise.all(
       const { Content } = await render(entry);
       return {
         ...entry.data,
+        limit: entry.data.limit ?? defaultLimit[entry.data.display],
         items: entry.data.items.map(withImage),
         Content: hasBody ? Content : undefined,
       };
     }),
 );
 
-const linkAttrs = (href?: string) =>
-  href ? { href, target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
 <div class="flex flex-col gap-12">
   {
-    categories.map(({ title, display, items, Content }) => (
+    categories.map(({ title, display, items, limit, Content }) => (
       <div>
         <h3 class="m-0 mb-4 text-[0.95rem] font-bold">{title}</h3>
         {Content && (
@@ -48,92 +51,17 @@ const linkAttrs = (href?: string) =>
           </div>
         )}
 
-        {display === "covers" && (
-          <ul class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible">
-            {items.map(({ title, sub, image, href }) => {
-              const Tag = href ? "a" : "div";
-              return (
-                <li class="w-28 shrink-0 sm:w-auto">
-                  <Tag class="group block text-inherit no-underline" {...linkAttrs(href)}>
-                    {image ? (
-                      <img
-                        src={image}
-                        alt=""
-                        class="block aspect-[2/3] w-full rounded-md object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div class="aspect-[2/3] w-full rounded-md bg-ink/[0.05]" />
-                    )}
-                    <p class="mt-2 mb-0 text-xs leading-5 text-ink/70 group-hover:text-ink">
-                      {title}
-                    </p>
-                    {sub && <p class="m-0 text-xs leading-5 text-ink/50">{sub}</p>}
-                  </Tag>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-
-        {display === "list" && (
-          <ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
-            {items.map(({ title, sub, image, href }) => {
-              const Tag = href ? "a" : "div";
-              return (
-                <li class="border-b border-ink/10">
-                  <Tag
-                    class="group flex items-center gap-3 py-2.5 text-inherit no-underline"
-                    {...linkAttrs(href)}
-                  >
-                    {image ? (
-                      <img
-                        src={image}
-                        alt=""
-                        class="size-11 shrink-0 rounded object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div class="size-11 shrink-0 rounded bg-ink/[0.05]" />
-                    )}
-                    <div class="min-w-0">
-                      <p class="m-0 truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">
-                        {title}
-                      </p>
-                      {sub && <p class="m-0 truncate text-xs text-ink/50">{sub}</p>}
-                    </div>
-                  </Tag>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-
-        {display === "gallery" && (
-          <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4">
-            {items.map(({ title, sub, image, href }) => {
-              const Tag = href ? "a" : "div";
-              return (
-                <li>
-                  <Tag class="block text-inherit no-underline" {...linkAttrs(href)}>
-                    {image ? (
-                      <img
-                        src={image}
-                        alt={title}
-                        class="block aspect-square w-full rounded-md object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div class="grid aspect-square w-full place-items-center rounded-md bg-ink/[0.05] text-xs text-ink/50">
-                        {title}
-                      </div>
-                    )}
-                    {sub && <p class="mt-1.5 mb-0 text-xs text-ink/50">{sub}</p>}
-                  </Tag>
-                </li>
-              );
-            })}
-          </ul>
+        <FavoriteItems display={display} items={items.slice(0, limit)} />
+        {items.length > limit && (
+          <details class="group mt-4">
+            <summary class="cursor-pointer list-none text-xs text-ink/50 hover:text-ink [&::-webkit-details-marker]:hidden">
+              <span class="group-open:hidden">もっと見る ({items.length - limit}件)</span>
+              <span class="hidden group-open:inline">閉じる</span>
+            </summary>
+            <div class="mt-4">
+              <FavoriteItems display={display} items={items.slice(limit)} />
+            </div>
+          </details>
         )}
       </div>
     ))
