@@ -51,9 +51,23 @@ const categories = await Promise.all(
               type="button"
               hidden
               data-favorite-reroll
-              class="cursor-pointer border-0 bg-transparent p-0 text-xs text-ink/50 hover:text-ink hover:underline hover:underline-offset-4"
+              aria-label="ランダムに選びなおす"
+              title="ランダムに選びなおす"
+              class="inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-ink/40 hover:text-ink"
             >
-              選びなおす
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" />
+              </svg>
             </button>
           )}
         </div>
