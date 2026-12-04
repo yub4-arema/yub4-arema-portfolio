@@ -84,19 +84,28 @@ const categories = await Promise.all(
 </div>
 
 <script>
-  // 分類ごとに limit 件をランダムに選んで見せる。ボタンで選びなおす
+  // 分類ごとに limit 件をランダムに選び、並びもランダムにする。ボタンで引きなおす
   const pick = (category: HTMLElement) => {
     const limit = Number(category.dataset.limit);
     const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
-    const shown = new Set(items.toSorted(() => Math.random() - 0.5).slice(0, limit));
-    for (const item of items) item.hidden = !shown.has(item);
+    const parent = items[0]?.parentElement;
+    if (!parent) return;
+    // Fisher-Yates。sort に乱数を渡す方法は偏るので使わない
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item, index) => {
+      item.hidden = index >= limit;
+      parent.append(item);
+    });
   };
 
   for (const category of document.querySelectorAll<HTMLElement>("[data-favorite-category]")) {
+    pick(category);
     const button = category.querySelector<HTMLButtonElement>("[data-favorite-reroll]");
     if (!button) continue;
     button.hidden = false;
-    pick(category);
     button.addEventListener("click", () => pick(category));
   }
 </script>
