@@ -81,9 +81,9 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
         </div>
 
         <a
-            href="#content"
+            href="#works"
             class="scroll-cue"
-            aria-label="コンテンツへスクロール"
+            aria-label="Works へスクロール"
         >
             <span class="scroll-cue-label">Scroll</span>
             <Icon svg={ChevronDown} class="size-3.5" />
@@ -104,7 +104,7 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
         <div
             class="mx-auto flex max-w-[1040px] flex-col gap-[clamp(5rem,10vw,8rem)]"
         >
-            <section id="works">
+            <section id="works" class="scroll-mt-8">
                 <h2 class={sectionTitle}>Works</h2>
                 <div class="flex flex-col gap-8">
                     {featuredWorks.map(({ id, data }) => (
