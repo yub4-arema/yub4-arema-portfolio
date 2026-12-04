@@ -23,6 +23,12 @@ items:
     sub: 雨瀬シオリ
     href: https://bookwalker.jp/series/468643/
     anilist: 104780
+  - title: そういう人もいる
+    sub: 南十字明日菜 / 品田遊
+    anilist: 201405
+  - title: 死霊帝国レムリア
+    sub: 尾瀬之高
+    anilist: 212996
   # 例:
   # - title: 作品名
   #   sub: 作者名

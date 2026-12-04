@@ -21,6 +21,27 @@ items:
   - title: 鬼ごっこ
     sub: 春野
     href: https://youtu.be/IF8iv3TmB3I?si=h6ukRn-I8yGjhqjo
+  - title: 游园地
+    sub: 椒盐菠萝
+    href: https://youtu.be/ljd8EaEh1vo?si=fVPVXBSE1aZBzhSL
+  - title: クライアイ
+    sub: 初星学園
+    href: https://youtu.be/Ik1VyCRlAts?si=H9pR3QaRxizMnOq7
+  - title: 英雄の証 MonsterHunter:World version (TeddyLoid × BUGLOUD REMIX)
+    sub: D4DJ
+    href: https://youtu.be/yzGUAd3BgwM?si=T3NPmG__q8xGH9KO
+  - title: 放送✴︎
+    sub: 原口沙輔 / 重音テト
+    href: https://youtu.be/Tp4pTeTTQz4?si=hq-cj-niy8x_PVlh
+  - title: ×××
+    sub: 足立レイ
+    href: https://youtu.be/_GyLSi6o6GE?si=Q7vFonCE2bJqNCem
+  - title: 愛の唸
+    sub: Myuk
+    href: https://youtu.be/go6iydhxbW0?si=46DG_HS63kHvndhK
+  - title: 離想像 feat.IA
+    sub: Riptom
+    href: https://youtu.be/I0axsKab2ik?si=1GAh1_H18DxKUJ1N
   # 例 (href を足すと別タブで開く):
   # - title: 曲名
   #   sub: アーティスト名
