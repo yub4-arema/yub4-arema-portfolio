@@ -44,7 +44,7 @@ const categories = await Promise.all(
   {
     categories.map(({ title, display, items, limit, Content }) => (
       <div data-favorite-category data-limit={limit}>
-        <div class="mb-4 flex items-baseline gap-4">
+        <div class="mb-4 flex items-center gap-4">
           <h3 class="m-0 text-[0.95rem] font-bold">{title}</h3>
           {items.length > limit && (
             <button
