@@ -57,14 +57,14 @@ const linkAttrs = (href?: string) =>
                 src={image}
                 alt=""
                 class:list={[
-                    "size-14 shrink-0 rounded object-contain",
+                    "size-16 shrink-0 rounded object-contain",
                     // YouTube のサムネは上下が黒帯なので、背景も黒にして自然に収める
                     image.includes("ytimg.com") ? "bg-black" : "bg-ink/[0.05]",
                   ]}
                 loading="lazy"
               />
             ) : (
-              <div class="size-14 shrink-0 rounded bg-ink/[0.05]" />
+              <div class="size-16 shrink-0 rounded bg-ink/[0.05]" />
             )}
             <div class="min-w-0">
               <p class="m-0 truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">
