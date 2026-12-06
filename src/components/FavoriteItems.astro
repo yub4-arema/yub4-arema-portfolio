@@ -15,7 +15,7 @@ const linkAttrs = (href?: string) =>
 {display === "covers" && (
   <ul
     data-one-row
-    class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible"
+    class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,7.5rem)] sm:overflow-visible"
   >
     {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
