@@ -46,7 +46,7 @@ const linkAttrs = (href?: string) =>
 )}
 
 {display === "list" && (
-  <ul class="m-0 grid list-none grid-cols-1 gap-x-10 p-0 md:grid-cols-2">
+  <ul class="m-0 grid list-none grid-cols-1 gap-x-10 p-0 sm:grid-cols-2">
     {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
       return (
