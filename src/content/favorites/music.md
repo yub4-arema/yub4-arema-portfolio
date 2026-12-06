@@ -18,9 +18,11 @@ items:
   - title: GROOVY MUSIC TAPE [いよわ Remix]
     sub: 工藤晴香
     href: https://youtu.be/MBPz-ONB2zA?si=D9aWlxn7J57wI0Mo
+    crop: true
   - title: 鬼ごっこ
     sub: 春野
     href: https://youtu.be/IF8iv3TmB3I?si=h6ukRn-I8yGjhqjo
+    crop: true
   - title: 游园地
     sub: 椒盐菠萝
     href: https://youtu.be/ljd8EaEh1vo?si=fVPVXBSE1aZBzhSL
@@ -30,6 +32,7 @@ items:
   - title: 英雄の証 MonsterHunter:World version (TeddyLoid × BUGLOUD REMIX)
     sub: D4DJ
     href: https://youtu.be/yzGUAd3BgwM?si=T3NPmG__q8xGH9KO
+    crop: true
   - title: 放送✴︎
     sub: 原口沙輔 / 重音テト
     href: https://youtu.be/Tp4pTeTTQz4?si=hq-cj-niy8x_PVlh
@@ -49,4 +52,5 @@ items:
   # - title: 曲名
   #   sub: アーティスト名
   #   href: https://...
+  #   crop: true  # 正方形のジャケットなど、拡大して枠いっぱいに切り抜くとき
 ---

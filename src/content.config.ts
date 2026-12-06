@@ -49,6 +49,9 @@ const favorites = defineCollection({
           href: z.string().url().optional(),
           // AniList の漫画 ID (anilist.co/manga/<ID>)。image が無ければ、その表紙を使う
           anilist: z.number().int().optional(),
+          // list の正方形のサムネで、画像を拡大して枠いっぱいに切り抜くか。
+          // 既定は切らずに全体を収める (横長の MV 向け)。正方形のジャケットは true にする
+          crop: z.boolean().default(false),
         }),
       )
       .default([]),

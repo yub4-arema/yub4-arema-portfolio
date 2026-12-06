@@ -56,7 +56,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
 - **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない
 - **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)
-- **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`
+- **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない
 - **記事一覧の行の見た目を変える:** `src/lib/articleRow.ts` だけを直す。トップと記事一覧のスクリプトも同じクラスを使っている
 

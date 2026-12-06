@@ -4,7 +4,7 @@ interface Props {
   display: "covers" | "list" | "gallery";
   // 先頭から limit 件だけ最初に見せる。残りは hidden (スクリプトが選びなおす)
   limit: number;
-  items: { title: string; sub?: string; image?: string; href?: string }[];
+  items: { title: string; sub?: string; image?: string; href?: string; crop?: boolean }[];
 }
 const { display, items, limit } = Astro.props;
 
@@ -47,7 +47,7 @@ const linkAttrs = (href?: string) =>
 
 {display === "list" && (
   <ul class="m-0 grid list-none grid-cols-1 gap-x-10 p-0 sm:grid-cols-2">
-    {items.map(({ title, sub, image, href }, index) => {
+    {items.map(({ title, sub, image, href, crop }, index) => {
       const Tag = href ? "a" : "div";
       return (
         <li class="border-b border-ink/10" data-favorite-item hidden={index >= limit}>
@@ -61,8 +61,13 @@ const linkAttrs = (href?: string) =>
                 alt=""
                 class:list={[
                     "size-14 shrink-0 rounded sm:size-16",
-                    // YouTube のサムネ (16:9) は中央を正方形に切り出す。正方形のジャケットはそのまま収まる
-                    image.includes("ytimg.com") ? "object-cover" : "bg-ink/[0.05] object-contain",
+                    // crop なら拡大して枠いっぱいに切り抜く。そうでなければ切らずに収め、
+                    // YouTube のサムネ (16:9) は上下の余白を黒にして自然に見せる
+                    crop
+                      ? "object-cover"
+                      : image.includes("ytimg.com")
+                        ? "bg-black object-contain"
+                        : "bg-ink/[0.05] object-contain",
                   ]}
                 loading="lazy"
               />
