@@ -88,10 +88,25 @@ const categories = await Promise.all(
 
 <script>
   // 分類ごとに limit 件をランダムに選び、並びもランダムにする。ボタンで引きなおす
-  const mobile = window.matchMedia("(max-width: 767px)");
+  const mobile = window.matchMedia("(max-width: 639px)");
+  const itemsOf = (category: HTMLElement) => [
+    ...category.querySelectorAll<HTMLElement>("[data-favorite-item]"),
+  ];
+
+  // data-one-row の並び (漫画の表紙) は、大きさを変えずに1行に入るぶんだけ見せる。
+  // スマホは横スクロールなので選んだ分を全部見せる
+  const fitOneRow = (category: HTMLElement) => {
+    if (!category.querySelector("[data-one-row]")) return;
+    const picked = itemsOf(category).filter((item) => item.dataset.picked === "true");
+    for (const item of picked) item.hidden = false;
+    if (mobile.matches || picked.length === 0) return;
+    const top = picked[0].offsetTop;
+    for (const item of picked) item.hidden = item.offsetTop > top;
+  };
+
   const pick = (category: HTMLElement) => {
     const limit = Number(mobile.matches ? category.dataset.mobileLimit : category.dataset.limit);
-    const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
+    const items = itemsOf(category);
     const parent = items[0]?.parentElement;
     if (!parent) return;
     // Fisher-Yates。sort に乱数を渡す方法は偏るので使わない
@@ -100,18 +115,22 @@ const categories = await Promise.all(
       [items[i], items[j]] = [items[j], items[i]];
     }
     items.forEach((item, index) => {
+      item.dataset.picked = String(index < limit);
       item.hidden = index >= limit;
       parent.append(item);
     });
+    fitOneRow(category);
   };
 
-  for (const category of document.querySelectorAll<HTMLElement>("[data-favorite-category]")) {
+  const categories = [...document.querySelectorAll<HTMLElement>("[data-favorite-category]")];
+  for (const category of categories) {
     pick(category);
     const button = category.querySelector<HTMLButtonElement>("[data-favorite-reroll]");
     if (!button) continue;
     button.hidden = false;
     button.addEventListener("click", () => pick(category));
-    // 画面幅が変わって件数の上限が変わったら引きなおす
-    mobile.addEventListener("change", () => pick(category));
   }
+  // スマホかどうかが変わったら件数の上限が変わるので引きなおす。幅が変わるたびに1行に収めなおす
+  mobile.addEventListener("change", () => categories.forEach(pick));
+  window.addEventListener("resize", () => categories.forEach(fitOneRow));
 </script>

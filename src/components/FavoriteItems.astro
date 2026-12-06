@@ -13,11 +13,14 @@ const linkAttrs = (href?: string) =>
 ---
 
 {display === "covers" && (
-  <ul class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] lg:overflow-visible">
+  <ul
+    data-one-row
+    class="m-0 -mx-1 flex list-none gap-4 overflow-x-auto p-1 pb-2 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] sm:overflow-visible"
+  >
     {items.map(({ title, sub, image, href }, index) => {
       const Tag = href ? "a" : "div";
       return (
-        <li class="w-28 shrink-0 lg:w-auto" data-favorite-item hidden={index >= limit}>
+        <li class="w-28 shrink-0 sm:w-auto" data-favorite-item hidden={index >= limit}>
           <Tag class="group block text-inherit no-underline" {...linkAttrs(href)}>
             {image ? (
               <img
