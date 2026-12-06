@@ -6,6 +6,8 @@ import FavoriteItems from "./FavoriteItems.astro";
 
 // 分類ごとに最初に見せる件数の既定値。超えた分は載せない
 const defaultLimit = { covers: 6, list: 10, gallery: 12 };
+// スマホで縦に長くなりすぎないよう、list はスマホだけ少なくする
+const defaultMobileLimit = { covers: 6, list: 6, gallery: 12 };
 
 const entries = (await getCollection("favorites")).filter((entry) => entry.data.items.length > 0);
 const anilistCovers = await fetchAnilistCovers(
@@ -32,6 +34,7 @@ const categories = await Promise.all(
       return {
         ...entry.data,
         limit: entry.data.limit ?? defaultLimit[entry.data.display],
+        mobileLimit: entry.data.mobileLimit ?? defaultMobileLimit[entry.data.display],
         items: entry.data.items.map(withImage),
         Content: hasBody ? Content : undefined,
       };
@@ -42,11 +45,11 @@ const categories = await Promise.all(
 
 <div class="flex flex-col gap-12">
   {
-    categories.map(({ title, display, items, limit, Content }) => (
-      <div data-favorite-category data-limit={limit}>
+    categories.map(({ title, display, items, limit, mobileLimit, Content }) => (
+      <div data-favorite-category data-limit={limit} data-mobile-limit={mobileLimit}>
         <div class="mb-4 flex items-center gap-4">
           <h3 class="m-0 text-[0.95rem] font-bold">{title}</h3>
-          {items.length > limit && (
+          {items.length > Math.min(limit, mobileLimit) && (
             <button
               type="button"
               hidden
@@ -85,8 +88,9 @@ const categories = await Promise.all(
 
 <script>
   // 分類ごとに limit 件をランダムに選び、並びもランダムにする。ボタンで引きなおす
+  const mobile = window.matchMedia("(max-width: 639px)");
   const pick = (category: HTMLElement) => {
-    const limit = Number(category.dataset.limit);
+    const limit = Number(mobile.matches ? category.dataset.mobileLimit : category.dataset.limit);
     const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
     const parent = items[0]?.parentElement;
     if (!parent) return;
@@ -107,5 +111,7 @@ const categories = await Promise.all(
     if (!button) continue;
     button.hidden = false;
     button.addEventListener("click", () => pick(category));
+    // 画面幅が変わって件数の上限が変わったら引きなおす
+    mobile.addEventListener("change", () => pick(category));
   }
 </script>
