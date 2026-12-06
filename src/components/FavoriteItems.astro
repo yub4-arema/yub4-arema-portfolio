@@ -60,11 +60,9 @@ const linkAttrs = (href?: string) =>
                 src={image}
                 alt=""
                 class:list={[
-                    "shrink-0 rounded",
-                    // YouTube のサムネは横長の枠いっぱいに敷き、上下の黒帯は切り落とす
-                    image.includes("ytimg.com")
-                      ? "h-14 w-[6.25rem] object-cover sm:h-16 sm:w-28"
-                      : "size-14 bg-ink/[0.05] object-contain sm:size-16",
+                    "size-14 shrink-0 rounded sm:size-16",
+                    // YouTube のサムネ (16:9) は中央を正方形に切り出す。正方形のジャケットはそのまま収まる
+                    image.includes("ytimg.com") ? "object-cover" : "bg-ink/[0.05] object-contain",
                   ]}
                 loading="lazy"
               />

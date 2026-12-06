@@ -42,6 +42,9 @@ items:
   - title: 離想像 feat.IA
     sub: Riptom
     href: https://youtu.be/I0axsKab2ik?si=1GAh1_H18DxKUJ1N
+  - title: SPIN
+    sub: Kroi
+    href: https://youtu.be/smFp0sksH84?si=iFOphjVX5IBIRQMj
   # 例 (href を足すと別タブで開く):
   # - title: 曲名
   #   sub: アーティスト名
