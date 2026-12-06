@@ -88,7 +88,7 @@ const categories = await Promise.all(
 
 <script>
   // 分類ごとに limit 件をランダムに選び、並びもランダムにする。ボタンで引きなおす
-  const mobile = window.matchMedia("(max-width: 639px)");
+  const mobile = window.matchMedia("(max-width: 767px)");
   const pick = (category: HTMLElement) => {
     const limit = Number(mobile.matches ? category.dataset.mobileLimit : category.dataset.limit);
     const items = [...category.querySelectorAll<HTMLElement>("[data-favorite-item]")];
