@@ -9,6 +9,10 @@ interface Props {
 	image?: string;
 	largeImage?: boolean;
 	type?: "website" | "article";
+	// 検索結果に出したくないページ (404 など)。canonical も出さない
+	noindex?: boolean;
+	// パンくず。トップは自動で先頭に付く。path はサイト内のパス (例: /works/)
+	breadcrumbs?: { name: string; path: string }[];
 }
 
 const SITE_NAME = "湯葉あれま";
@@ -18,10 +22,28 @@ const {
 	image = "/photos/iconpin.webp",
 	largeImage = false,
 	type = "website",
+	noindex = false,
+	breadcrumbs = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+
+const breadcrumbData =
+	breadcrumbs.length > 0
+		? {
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				itemListElement: [{ name: SITE_NAME, path: "/" }, ...breadcrumbs].map(
+					({ name, path }, i) => ({
+						"@type": "ListItem",
+						position: i + 1,
+						name,
+						item: new URL(path, Astro.site).href,
+					}),
+				),
+			}
+		: undefined;
 ---
 
 <!doctype html>
@@ -46,7 +68,7 @@ const imageUrl = new URL(image, Astro.site).href;
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
-		<link rel="canonical" href={canonical} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta property="og:site_name" content={SITE_NAME} />
 		<meta property="og:locale" content="ja_JP" />
@@ -55,8 +77,11 @@ const imageUrl = new URL(image, Astro.site).href;
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={title} />
 		<meta name="twitter:card" content={largeImage ? "summary_large_image" : "summary"} />
 		<meta name="twitter:site" content="@yub4_arema" />
+		<meta name="twitter:image:alt" content={title} />
+		{breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
 		<slot name="head" />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

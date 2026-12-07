@@ -8,9 +8,11 @@ interface Props {
   summary: string;
   image?: string;
   tags?: string[];
+  // 見出しの階層。トップは h2 の下なので h3、一覧ページは h1 の下なので h2
+  heading?: "h2" | "h3";
 }
 
-const { slug, title, summary, image, tags = [] } = Astro.props;
+const { slug, title, summary, image, tags = [], heading: Heading = "h3" } = Astro.props;
 ---
 
 <a
@@ -35,9 +37,11 @@ const { slug, title, summary, image, tags = [] } = Astro.props;
   </div>
 
   <div>
-    <h3 class="m-0 text-base font-bold md:text-xl group-hover:underline group-hover:underline-offset-4">
+    <Heading
+      class="m-0 text-base font-bold md:text-xl group-hover:underline group-hover:underline-offset-4"
+    >
       {title}
-    </h3>
+    </Heading>
     <p class="mt-1 mb-0 text-sm leading-6 text-ink/70 md:mt-2 md:text-[0.95rem] md:leading-7">{summary}</p>
     {tags.length > 0 && <p class="mt-1 mb-0 text-xs text-ink/50 md:mt-2 md:text-sm">{tags.join(" / ")}</p>}
     <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold md:mt-3 md:text-sm text-ink/70 group-hover:text-ink">

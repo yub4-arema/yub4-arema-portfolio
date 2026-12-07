@@ -28,6 +28,7 @@ src/
   pages/
     index.astro             トップ。Hero → Works → Articles → 好きなもの → Timeline → Links
     articles/index.astro    記事一覧 (サービスで絞り込み)
+    404.astro               404 ページ (noindex)
     works/[slug].astro      作品の解説ページ
   components/               各セクションの部品
   content/                  Markdown ベースのコンテンツ (スキーマは src/content.config.ts)
@@ -43,7 +44,10 @@ src/
     anilist.ts              AniList から漫画の表紙をビルド時に取得 (失敗してもビルドは止めない)
     articleRow.ts           記事1行のクラスと DOM 生成。サーバー側とクライアント側で共有
     youtube.ts              YouTube URL の解析と Markdown 内の埋め込み (remark プラグイン)
+  layouts/Layout.astro      全ページ共通の <head>。title / description / image / noindex / breadcrumbs を props で受け、canonical・OGP・パンくずの JSON-LD を出す
   styles/global.css         Tailwind の @theme と Markdown 用スタイル
+public/robots.txt           sitemap (`@astrojs/sitemap` が /sitemap-index.xml を生成) の場所を書いている
+vercel.json                 /api/* に noindex を付ける
 api/articles.js             Vercel Function。公開後も記事一覧を最新にするために使う
 docs/color-paret.md         配色メモ。色を足すときは global.css の @theme と揃える
 .claude/settings.json       Claude Code の権限設定 (pnpm の確認コマンドは許可、npm / npx / yarn は拒否)
@@ -59,6 +63,13 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない
 - **記事一覧の行の見た目を変える:** `src/lib/articleRow.ts` だけを直す。トップと記事一覧のスクリプトも同じクラスを使っている
+
+## SEO
+
+- 新しいページを作るときは `Layout` に `title` と `description` を渡す。渡さないとトップ用の既定値になる
+- ドメインは `https://yub4-arema.dev` (`astro.config.mjs` の `site`)。canonical・sitemap・OGP の URL はここから作られる
+- 作品ページは作品の `title`・`summary`・`image` が title・description・共有カードになる。`summary` は検索結果にそのまま出るので、1〜2行で内容が伝わるように書く
+- 検索に出したくないページは `Layout` に `noindex` を渡す (404 が例)
 
 ## デザインの方針
 

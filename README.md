@@ -30,6 +30,8 @@ src/
     index.astro             トップページ
     articles/index.astro    記事一覧ページ (サービス別フィルタ対応)
     works/[slug].astro      作品の詳細ページ
+    404.astro               404 ページ
+  layouts/Layout.astro      共通の <head> (title・canonical・OGP・JSON-LD)
   components/               各セクションのコンポーネント
   content/                  Markdown ベースのコンテンツ (スキーマ: src/content.config.ts)
     profile.md              プロフィール (frontmatter: Hero/フッター、本文は未使用)
@@ -45,7 +47,8 @@ src/
     youtube.ts              YouTube URL 解析・Markdown 埋め込みプラグイン
   styles/global.css         Tailwind @theme と Markdown 用スタイル
 api/articles.js             公開後の記事一覧を最新化するための Vercel Function
-public/                     静的アセット (アイコン・画像など)
+public/                     静的アセット (アイコン・画像・robots.txt など)
+vercel.json                 /api/* に noindex を付ける
 ```
 
 ## コンテンツの更新

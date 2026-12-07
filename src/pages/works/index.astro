@@ -15,6 +15,7 @@ const works = (await getCollection("works")).toSorted(
 <Layout
   title="Works | 湯葉あれま"
   description="湯葉あれま (yub4-arema) が作った作品の一覧。"
+  breadcrumbs={[{ name: "Works", path: "/works/" }]}
 >
   <PageBanner />
   <main
@@ -44,6 +45,7 @@ const works = (await getCollection("works")).toSorted(
               summary={data.summary}
               image={data.image}
               tags={data.tags}
+              heading="h2"
             />
           ))
         }

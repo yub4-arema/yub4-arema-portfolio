@@ -37,6 +37,10 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
   image={image}
   largeImage={Boolean(image)}
   type="article"
+  breadcrumbs={[
+    { name: "Works", path: "/works/" },
+    { name: title, path: `/works/${work.id}/` },
+  ]}
 >
   <main
     class="min-h-screen bg-paper px-[clamp(1.25rem,4vw,2.5rem)] pt-[clamp(2.5rem,6vw,4.5rem)] text-ink"
