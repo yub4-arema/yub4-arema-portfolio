@@ -1,6 +1,27 @@
 ---
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+	// 共有カードの画像。サイト内のパス (例: /photos/works/x.png)。大きい画像のときは largeImage を付ける
+	image?: string;
+	largeImage?: boolean;
+	type?: "website" | "article";
+}
+
+const SITE_NAME = "湯葉あれま";
+const {
+	title = "湯葉あれま (yub4-arema) | ポートフォリオ",
+	description = "湯葉あれま (yub4-arema) のポートフォリオ。作った作品、Zenn・note・Sizu.me の記事、経歴をまとめています。",
+	image = "/photos/iconpin.webp",
+	largeImage = false,
+	type = "website",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,8 +44,20 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 		<link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="湯葉あれまのポートフォリオサイト" />
-		<title>湯葉あれま/Portfolio</title>
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content="ja_JP" />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imageUrl} />
+		<meta name="twitter:card" content={largeImage ? "summary_large_image" : "summary"} />
+		<meta name="twitter:site" content="@yub4_arema" />
+		<slot name="head" />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">

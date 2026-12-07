@@ -12,6 +12,7 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.4",
     "lucide-static": "^1.85.0",
