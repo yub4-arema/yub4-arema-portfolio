@@ -9,10 +9,12 @@ import Icon from "./Icon.astro";
   type="button"
   class="fixed top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border-none bg-paper/70 text-ink/70 hover:text-ink"
   aria-label="ダークモードを切り替える"
+  title="ライト / ダークを切り替える"
   aria-pressed="false"
 >
-  <Icon svg={Moon} class="size-5 dark:hidden" />
-  <Icon svg={Sun} class="hidden size-5 dark:inline-flex" />
+  <!-- Icon は inline-flex を持つので、出し分けは外側の span で行う -->
+  <span class="flex dark:hidden"><Icon svg={Moon} class="size-5" /></span>
+  <span class="hidden dark:flex"><Icon svg={Sun} class="size-5" /></span>
 </button>
 
 <script>
