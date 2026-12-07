@@ -91,7 +91,7 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
     </header>
 
     <div
-        class="h-[clamp(10rem,24vw,18rem)] w-full bg-[rgba(230,230,230,0.28)] bg-fade-paper"
+        class="h-[clamp(10rem,24vw,18rem)] w-full bg-[rgba(230,230,230,0.28)] bg-fade-paper dark:bg-[rgba(0,0,0,0.45)]"
         aria-hidden="true"
     >
     </div>
@@ -422,6 +422,33 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
             .hero-avatar {
                 margin-top: -4.25rem;
             }
+        }
+        /* ダークモード。写真の上の膜は、下のグラデーション帯の色とそろえる */
+        :global([data-theme="dark"]) .hero-section {
+            background-color: rgba(0, 0, 0, 0.45);
+        }
+
+        :global([data-theme="dark"]) .hero-card {
+            background-color: rgba(18, 18, 18, 0.58);
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #ececec;
+        }
+
+        :global([data-theme="dark"]) :is(.hero-name, .hero-tagline) {
+            color: #ececec;
+        }
+
+        :global([data-theme="dark"]) :is(.hero-id, .hero-affiliation) {
+            color: rgba(236, 236, 236, 0.72);
+        }
+
+        :global([data-theme="dark"]) .scroll-cue {
+            background-color: rgba(18, 18, 18, 0.55);
+            color: rgba(236, 236, 236, 0.85);
+        }
+
+        :global([data-theme="dark"]) .scroll-cue:hover {
+            background-color: rgba(18, 18, 18, 0.8);
         }
     </style>
 </Layout>
