@@ -17,7 +17,9 @@
 }
 
 html {
-  /* 引っ張ったときの余白。上端は Hero の色、下端は白 */
+  /* 端より先へ引っ張れないようにして、ページの外の余白を出さない (上下左右) */
+  overscroll-behavior: none;
+  /* 上の指定が効かないブラウザ向けの余白の色。上端は Hero の色、下端は白 */
   background: linear-gradient(to bottom, #cdd1b0 50%, #fff 50%);
 }
 
@@ -34,6 +36,7 @@ body {
 }
 
 body {
+  overscroll-behavior: none;
   overflow-x: clip;
 }
 
