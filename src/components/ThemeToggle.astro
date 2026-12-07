@@ -1,0 +1,34 @@
+---
+// 右上のライト / ダーク切り替え。選んだ値は localStorage に残し、Layout の head で読み戻す
+import { Moon, Sun } from "lucide-static";
+import Icon from "./Icon.astro";
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="absolute top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border-none bg-paper/70 text-ink/70 hover:text-ink"
+  aria-label="ダークモードを切り替える"
+  aria-pressed="false"
+>
+  <Icon svg={Moon} class="size-5 dark:hidden" />
+  <Icon svg={Sun} class="hidden size-5 dark:inline-flex" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  sync();
+
+  button?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    sync();
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // 保存できない環境では、このページの表示だけ切り替える
+    }
+  });
+</script>

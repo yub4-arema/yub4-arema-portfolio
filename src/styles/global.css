@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans:
     "Zen Kaku Gothic New", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -14,29 +16,37 @@
 
   /* 本文の文字色。濃さは text-ink/70 のように透明度で付ける */
   --color-ink: #111111;
+  /* 背景色。ink と paper はダークモードで下の html[data-theme="dark"] が差し替える */
+  --color-paper: #ffffff;
 
-  /* 写真を白へ溶かすグラデーション (bg-fade-white)。直線だと境目が筋に見えるので、両端をゆるやかにする */
-  --background-image-fade-white: linear-gradient(
+  /* 写真を背景色へ溶かすグラデーション (bg-fade-paper)。直線だと境目が筋に見えるので、両端をゆるやかにする */
+  --background-image-fade-paper: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0),
-    rgb(255 255 255 / 0.03) 10%,
-    rgb(255 255 255 / 0.1) 20%,
-    rgb(255 255 255 / 0.22) 30%,
-    rgb(255 255 255 / 0.35) 40%,
-    rgb(255 255 255 / 0.5) 50%,
-    rgb(255 255 255 / 0.65) 60%,
-    rgb(255 255 255 / 0.78) 70%,
-    rgb(255 255 255 / 0.9) 80%,
-    rgb(255 255 255 / 0.97) 90%,
-    #fff 98%
+    transparent,
+    color-mix(in srgb, var(--color-paper) 3%, transparent) 10%,
+    color-mix(in srgb, var(--color-paper) 10%, transparent) 20%,
+    color-mix(in srgb, var(--color-paper) 22%, transparent) 30%,
+    color-mix(in srgb, var(--color-paper) 35%, transparent) 40%,
+    color-mix(in srgb, var(--color-paper) 50%, transparent) 50%,
+    color-mix(in srgb, var(--color-paper) 65%, transparent) 60%,
+    color-mix(in srgb, var(--color-paper) 78%, transparent) 70%,
+    color-mix(in srgb, var(--color-paper) 90%, transparent) 80%,
+    color-mix(in srgb, var(--color-paper) 97%, transparent) 90%,
+    var(--color-paper) 98%
   );
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #ececec;
+  --color-paper: #121212;
 }
 
 html {
   /* 端より先へ引っ張れないようにして、ページの外の余白を出さない (上下左右) */
   overscroll-behavior: none;
-  /* 上の指定が効かないブラウザ向けの余白の色。上端は Hero の色、下端は白 */
-  background: linear-gradient(to bottom, #cdd1b0 50%, #fff 50%);
+  /* 上の指定が効かないブラウザ向けの余白の色。上端は Hero の色、下端は背景色 */
+  background: linear-gradient(to bottom, #cdd1b0 50%, var(--color-paper) 50%);
 }
 
 html,
