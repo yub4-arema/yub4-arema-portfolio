@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import Article from "../../components/Article.astro";
 import Footer from "../../components/Footer.astro";
+import PageBanner from "../../components/PageBanner.astro";
 import { getAllArticles } from "../../lib/articles";
 
 const articleList = await getAllArticles();
@@ -17,8 +18,9 @@ const filters = [
 ---
 
 <Layout>
+  <PageBanner />
   <main
-    class="min-h-screen bg-white px-[clamp(1.25rem,4vw,2.5rem)] pt-[clamp(2.5rem,6vw,4.5rem)] text-ink"
+    class="min-h-screen bg-white px-[clamp(1.25rem,4vw,2.5rem)] pt-6 text-ink"
   >
     <div class="mx-auto max-w-[720px]">
       <nav>
