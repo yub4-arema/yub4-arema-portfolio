@@ -5,13 +5,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "pnpm run build && wrangler dev",
     "astro": "astro",
     "lint": "oxlint --deny-warnings",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "deploy": "pnpm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.4",
@@ -20,7 +23,8 @@
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0"
+    "oxlint": "^1.95.0",
+    "wrangler": "^4.171.1"
   },
   "packageManager": "pnpm@12.14.0"
 }
