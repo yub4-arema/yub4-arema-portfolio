@@ -1,6 +1,6 @@
 # AGENTS.md
 
-湯葉あれま (yub4-arema) の個人ポートフォリオサイト。Astro + Tailwind CSS v4 で作り、Vercel にデプロイしている。
+湯葉あれま (yub4-arema) の個人ポートフォリオサイト。Astro + Tailwind CSS v4 で作り、Cloudflare Workers にデプロイしている (設定は `wrangler.jsonc`)。
 
 ## コマンド
 
@@ -10,6 +10,7 @@ Node と pnpm のバージョンは `.prototools` で proto が管理する。np
 pnpm install          # 依存の追加は pnpm add / pnpm add -D
 pnpm dev              # 開発サーバー
 pnpm build            # 本番ビルド (dist/)
+pnpm preview          # ビルドして wrangler dev で確認
 pnpm lint             # oxlint。警告が1つでも出たら失敗
 pnpm fmt              # oxfmt で整形
 pnpm fmt:check        # 整形済みか確認
@@ -30,6 +31,7 @@ src/
     articles/index.astro    記事一覧 (サービスで絞り込み)
     404.astro               404 ページ (noindex)
     works/[slug].astro      作品の解説ページ
+    api/articles.ts         公開後も記事一覧を最新にする API (Worker で実行。30分キャッシュ)
   components/               各セクションの部品
   content/                  Markdown ベースのコンテンツ (スキーマは src/content.config.ts)
     profile.md              プロフィール (frontmatter: Hero の名前・肩書・所属、フッター)
@@ -47,8 +49,7 @@ src/
   layouts/Layout.astro      全ページ共通の <head>。title / description / image / noindex / breadcrumbs を props で受け、canonical・OGP・パンくずの JSON-LD を出す
   styles/global.css         Tailwind の @theme と Markdown 用スタイル
 public/robots.txt           sitemap (`@astrojs/sitemap` が /sitemap-index.xml を生成) の場所を書いている
-vercel.json                 /api/* に noindex を付ける
-api/articles.js             Vercel Function。公開後も記事一覧を最新にするために使う
+wrangler.jsonc              Cloudflare Workers の設定
 docs/color-paret.md         配色メモ。色を足すときは global.css の @theme と揃える
 .claude/settings.json       Claude Code の権限設定 (pnpm の確認コマンドは許可、npm / npx / yarn は拒否)
 ```
@@ -91,7 +92,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 
 ## Git
 
-- `main` に直接 push してよい。Vercel は `main` を本番にデプロイするので、push 前に `pnpm lint`・`pnpm fmt:check`・`pnpm build` を通す
+- `main` に直接 push してよい。`main` は本番にデプロイされるので、push 前に `pnpm lint`・`pnpm fmt:check`・`pnpm build` を通す
 - ユーザーが PR を求めたときだけブランチを切って PR を出す
 - 作業が終わって確認が通ったら、確認を取らずにコミットして `main` に push する。毎回の作業でそうする
 - コミットメッセージは `feat:` / `fix:` / `style:` / `chore:` / `ci:` などの接頭辞 + 日本語

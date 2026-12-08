@@ -1,6 +1,6 @@
 # yub4-arema Portfolio
 
-湯葉あれま (`@yub4-arema`) の個人ポートフォリオサイトです。Astro + Tailwind CSS v4 で構築し、Vercel にデプロイしています。
+湯葉あれま (`@yub4-arema`) の個人ポートフォリオサイトです。Astro + Tailwind CSS v4 で構築し、Cloudflare Workers にデプロイしています。
 
 ## 技術スタック
 
@@ -8,7 +8,7 @@
 - **Styling:** Tailwind CSS v4
 - **Linter / Formatter:** oxlint / oxfmt
 - **Toolchain:** [proto](https://moonrepo.dev/proto) (`.prototools` で Node.js / pnpm のバージョンを管理)
-- **Hosting:** Vercel (`api/articles.js` は Vercel Function として動作)
+- **Hosting:** Cloudflare Workers (`src/pages/api/articles.ts` は Worker で動作)
 
 ## コマンド
 
@@ -31,6 +31,7 @@ src/
     articles/index.astro    記事一覧ページ (サービス別フィルタ対応)
     works/[slug].astro      作品の詳細ページ
     404.astro               404 ページ
+    api/articles.ts         公開後の記事一覧を最新化する API
   layouts/Layout.astro      共通の <head> (title・canonical・OGP・JSON-LD)
   components/               各セクションのコンポーネント
   content/                  Markdown ベースのコンテンツ (スキーマ: src/content.config.ts)
@@ -46,9 +47,8 @@ src/
     articleRow.ts           記事行の描画共通モジュール
     youtube.ts              YouTube URL 解析・Markdown 埋め込みプラグイン
   styles/global.css         Tailwind @theme と Markdown 用スタイル
-api/articles.js             公開後の記事一覧を最新化するための Vercel Function
 public/                     静的アセット (アイコン・画像・robots.txt など)
-vercel.json                 /api/* に noindex を付ける
+wrangler.jsonc              Cloudflare Workers の設定
 ```
 
 ## コンテンツの更新
