@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 /*
- * ダークモードは JS を使わず CSS だけで決める。ThemeToggle のチェックボックス (#theme-toggle) は
- * 「端末の設定と逆にする」スイッチで、端末がダークなら未チェックでダーク、ライトならチェックでダークになる
+ * ダークモードは CSS だけで決める。ThemeToggle のチェックボックス (#theme-toggle) は body の先頭にあり、
+ * 「端末の設定と逆にする」スイッチになっている。端末がダークなら未チェックで、ライトならチェックでダークになる
+ * :has() が使えないブラウザでも動くように、チェックボックスより後ろの兄弟 (ページの中身すべて) を ~ で選ぶ
  */
 @custom-variant dark {
   @media (prefers-color-scheme: dark) {
-    &:where(:root:not(:has(#theme-toggle:checked)), :root:not(:has(#theme-toggle:checked)) *) {
+    &:where(#theme-toggle:not(:checked) ~ *, #theme-toggle:not(:checked) ~ * *) {
       @slot;
     }
   }
   @media not (prefers-color-scheme: dark) {
-    &:where(:root:has(#theme-toggle:checked), :root:has(#theme-toggle:checked) *) {
+    &:where(#theme-toggle:checked ~ *, #theme-toggle:checked ~ * *) {
       @slot;
     }
   }
@@ -29,11 +30,14 @@
   --color-crimson: #a60a0a;
   --color-crimson-light: #e04848;
 
-  /* 本文の文字色。濃さは text-ink/70 のように透明度で付ける */
+  /* 本文の文字色。濃さは text-ink/70 のように透明度で付ける。ライトとダークの値は下のダークモードの指定にもある */
   --color-ink: #111111;
-  /* 背景色。ink と paper はダークモードで下の :root の指定が差し替える */
+  /* 背景色。ink と paper はダークモードで下の指定が差し替える */
   --color-paper: #ffffff;
+}
 
+/* inline にして、使う要素の場所で paper を読ませる。:root で解決すると、兄弟セレクタで差し替えた paper が効かない */
+@theme inline {
   /* 写真を背景色へ溶かすグラデーション (bg-fade-paper)。直線だと境目が筋に見えるので、両端をゆるやかにする */
   --background-image-fade-paper: linear-gradient(
     to bottom,
@@ -51,16 +55,42 @@
   );
 }
 
-/* ダークモードの ink と paper。条件は上の @custom-variant dark と同じ */
+/*
+ * ダークモードの ink と paper。まず端末の設定どおりの値を :root に置き、チェックされたら逆の値に差し替える
+ * ページの中身はチェックボックスの兄弟なので ~ で差し替える (:has() なしで動く)。color は新しい ink で付け直す
+ * html にしかないもの (スクロールバーの色と下の html の背景) は兄弟セレクタで届かないので :has() でも差し替える。
+ * :has() が使えないブラウザではそこだけ端末の設定のままになる
+ * :has() を兄弟セレクタと同じ規則にまとめないこと。使えないブラウザで規則ごと捨てられる
+ */
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(#theme-toggle:checked)) {
+  :root {
     color-scheme: dark;
     --color-ink: #ececec;
     --color-paper: #121212;
   }
+
+  #theme-toggle:checked ~ * {
+    color-scheme: light;
+    --color-ink: #111111;
+    --color-paper: #ffffff;
+    color: var(--color-ink);
+  }
+
+  :root:has(#theme-toggle:checked) {
+    color-scheme: light;
+    --color-ink: #111111;
+    --color-paper: #ffffff;
+  }
 }
 
 @media not (prefers-color-scheme: dark) {
+  #theme-toggle:checked ~ * {
+    color-scheme: dark;
+    --color-ink: #ececec;
+    --color-paper: #121212;
+    color: var(--color-ink);
+  }
+
   :root:has(#theme-toggle:checked) {
     color-scheme: dark;
     --color-ink: #ececec;

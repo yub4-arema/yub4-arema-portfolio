@@ -79,7 +79,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - 主役は Works と Articles。好きなもの・Timeline はそれより控えめにする
 - ホバーで要素を拡大・移動・変形させない。下線や色が少し変わる程度にとどめる
 - ダークモードは `ink` と `paper` を差し替えて実現する。背景は `bg-paper` を使い、`bg-white` は書かない
-- テーマの切り替えに JS は使わない。`ThemeToggle.astro` のチェックボックスを `global.css` が `:has()` と `prefers-color-scheme` で読み、`dark:` バリアントと `ink` / `paper` の差し替えを決める (未チェックで端末の設定どおり、チェックで逆。ページを移ると端末の設定に戻る)
+- テーマの切り替えは CSS だけで動かす。`ThemeToggle.astro` のチェックボックスを body の先頭に置き、`global.css` が `prefers-color-scheme` と兄弟セレクタ (`#theme-toggle:checked ~ *`) で `dark:` バリアントと `ink` / `paper` の差し替えを決める (未チェックで端末の設定どおり、チェックで逆)。`:has()` は html にしかないもの (スクロールバーの色・html の背景) の補助にだけ使う。JS は選んだテーマを localStorage に保存して、次のページでチェック状態を戻すだけを受け持つ
 - 文字色は `text-ink` に透明度を付けて使い分ける (`text-ink/70` 本文、`text-ink/50` 補足)
 
 ## コードの書き方

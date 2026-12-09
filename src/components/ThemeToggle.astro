@@ -1,15 +1,50 @@
 ---
-// 右上のライト / ダーク切り替え。JS を使わず、このチェックボックスの状態を global.css が :has() で読む
-// チェックなしは端末の設定どおり、チェックありは端末の設定と逆のテーマになる。ページを移ると端末の設定に戻る
+// 右上のライト / ダーク切り替え。切り替えは CSS だけで動き、JS は選んだテーマの保存だけを受け持つ
+// global.css が「#theme-toggle:checked ~ *」の兄弟セレクタでテーマを決めるので、Layout で body の先頭に置く
+// チェックなしは端末の設定どおり、チェックありは端末の設定と逆のテーマになる
 import { Moon, Sun } from "lucide-static";
 import Icon from "./Icon.astro";
 ---
 
+<input
+  id="theme-toggle"
+  type="checkbox"
+  class="sr-only"
+  autocomplete="off"
+  aria-label="ダークモードを切り替える"
+/>
+<script is:inline>
+  // 保存したテーマを描画前にチェック状態へ戻し、押されたら保存する。JS が動かなくても切り替え自体はできる
+  (() => {
+    const toggle = document.getElementById("theme-toggle");
+    const osDark = matchMedia("(prefers-color-scheme: dark)");
+    const restore = () => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch {
+        // 読めない環境では端末の設定のままにする
+      }
+      // 保存したテーマが端末の設定と違うときだけチェックを入れる
+      const savedDark = saved === "dark";
+      toggle.checked = (savedDark || saved === "light") && savedDark !== osDark.matches;
+    };
+    restore();
+    osDark.addEventListener("change", restore);
+    toggle.addEventListener("change", () => {
+      try {
+        localStorage.setItem("theme", osDark.matches !== toggle.checked ? "dark" : "light");
+      } catch {
+        // 保存できない環境では、このページの表示だけ切り替える
+      }
+    });
+  })();
+</script>
 <label
-  class="fixed top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-paper/70 text-ink/70 hover:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink/50"
+  for="theme-toggle"
+  class="fixed top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-paper/70 text-ink/70 hover:text-ink [#theme-toggle:focus-visible~&]:outline-2 [#theme-toggle:focus-visible~&]:outline-offset-2 [#theme-toggle:focus-visible~&]:outline-ink/50"
   title="ライト / ダークを切り替える"
 >
-  <input id="theme-toggle" type="checkbox" class="sr-only" aria-label="ダークモードを切り替える" />
   <!-- Icon は inline-flex を持つので、出し分けは外側の span で行う -->
   <span class="flex dark:hidden"><Icon svg={Moon} class="size-5" /></span>
   <span class="hidden dark:flex"><Icon svg={Sun} class="size-5" /></span>
