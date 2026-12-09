@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/*
+ * ダークモードは JS を使わず CSS だけで決める。ThemeToggle のチェックボックス (#theme-toggle) は
+ * 「端末の設定と逆にする」スイッチで、端末がダークなら未チェックでダーク、ライトならチェックでダークになる
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(#theme-toggle:checked)), :root:not(:has(#theme-toggle:checked)) *) {
+      @slot;
+    }
+  }
+  @media not (prefers-color-scheme: dark) {
+    &:where(:root:has(#theme-toggle:checked), :root:has(#theme-toggle:checked) *) {
+      @slot;
+    }
+  }
+}
 
 @theme {
   --font-sans:
@@ -16,7 +31,7 @@
 
   /* 本文の文字色。濃さは text-ink/70 のように透明度で付ける */
   --color-ink: #111111;
-  /* 背景色。ink と paper はダークモードで下の html[data-theme="dark"] が差し替える */
+  /* 背景色。ink と paper はダークモードで下の :root の指定が差し替える */
   --color-paper: #ffffff;
 
   /* 写真を背景色へ溶かすグラデーション (bg-fade-paper)。直線だと境目が筋に見えるので、両端をゆるやかにする */
@@ -36,10 +51,21 @@
   );
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --color-ink: #ececec;
-  --color-paper: #121212;
+/* ダークモードの ink と paper。条件は上の @custom-variant dark と同じ */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    color-scheme: dark;
+    --color-ink: #ececec;
+    --color-paper: #121212;
+  }
+}
+
+@media not (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    color-scheme: dark;
+    --color-ink: #ececec;
+    --color-paper: #121212;
+  }
 }
 
 html {

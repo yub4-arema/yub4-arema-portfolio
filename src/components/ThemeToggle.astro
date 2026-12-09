@@ -1,36 +1,16 @@
 ---
-// 右上のライト / ダーク切り替え。選んだ値は localStorage に残し、Layout の head で読み戻す
+// 右上のライト / ダーク切り替え。JS を使わず、このチェックボックスの状態を global.css が :has() で読む
+// チェックなしは端末の設定どおり、チェックありは端末の設定と逆のテーマになる。ページを移ると端末の設定に戻る
 import { Moon, Sun } from "lucide-static";
 import Icon from "./Icon.astro";
 ---
 
-<button
-  id="theme-toggle"
-  type="button"
-  class="fixed top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border-none bg-paper/70 text-ink/70 hover:text-ink"
-  aria-label="ダークモードを切り替える"
+<label
+  class="fixed top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-paper/70 text-ink/70 hover:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink/50"
   title="ライト / ダークを切り替える"
-  aria-pressed="false"
 >
+  <input id="theme-toggle" type="checkbox" class="sr-only" aria-label="ダークモードを切り替える" />
   <!-- Icon は inline-flex を持つので、出し分けは外側の span で行う -->
   <span class="flex dark:hidden"><Icon svg={Moon} class="size-5" /></span>
   <span class="hidden dark:flex"><Icon svg={Sun} class="size-5" /></span>
-</button>
-
-<script>
-  const root = document.documentElement;
-  const button = document.getElementById("theme-toggle");
-  const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  sync();
-
-  button?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    sync();
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // 保存できない環境では、このページの表示だけ切り替える
-    }
-  });
-</script>
+</label>

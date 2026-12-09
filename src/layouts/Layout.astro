@@ -50,17 +50,6 @@ const breadcrumbData =
 <html lang="ja">
 	<head>
 		<meta charset="UTF-8" />
-		<script is:inline>
-			// 描画前にテーマを決めて、白いちらつきを防ぐ。未選択なら端末の設定に合わせる
-			(() => {
-				let saved;
-				try {
-					saved = localStorage.getItem("theme");
-				} catch {}
-				const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-				document.documentElement.dataset.theme = dark ? "dark" : "light";
-			})();
-		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
