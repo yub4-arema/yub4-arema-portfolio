@@ -51,6 +51,9 @@ src/
 public/robots.txt           sitemap (`@astrojs/sitemap` が /sitemap-index.xml を生成) の場所を書いている
 wrangler.jsonc              Cloudflare Workers の設定
 docs/color-paret.md         配色メモ。色を足すときは global.css の @theme と揃える
+.github/ISSUE_TEMPLATE/add-link.yml  issue フォーム「Links にサイトを追加」。見出しを変えたら add-link.mjs の HEADINGS も揃える
+.github/workflows/add-link.yml       そのフォームの issue から links.md を直す PR を作る
+.github/scripts/add-link.mjs         issue の本文を読んで links.md に1件足す (依存なし)
 .claude/settings.json       Claude Code の権限設定 (pnpm の確認コマンドは許可、npm / npx / yarn は拒否)
 ```
 
@@ -59,7 +62,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **プロフィール / 所属を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン・所属) を編集する
 - **作品を追加:** `src/content/works/_template.md` をコピーして `<slug>.md` を作る (`_` 始まりは除外される)。`/works/<slug>` とトップの Works に出る
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
-- **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない
+- **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空ならセクションごと出ない。ほかの人は issue フォーム「Links にサイトを追加」からも頼める。送ると `.github/workflows/add-link.yml` が `.github/scripts/add-link.mjs` で `links.md` を書き換え、PR を作る (手順は README の「Links の追加を受け付ける」)。スクリプトは `items` 内の `# 例:` コメントの直前に足すので、このコメントを残す
 - **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない

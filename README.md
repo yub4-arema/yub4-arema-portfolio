@@ -57,7 +57,36 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 - **プロフィール:** `src/content/profile.md` の frontmatter を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
-- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
+- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)。issue や PR からも追加できます ([Links の追加を受け付ける](#links-の追加を受け付ける))
 - **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
 - **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)
+
+## Links の追加を受け付ける
+
+トップ最下部の Links (`src/content/links.md`) には、issue か PR でサイトを足せます。どちらも main にマージされるとサイトに出ます。
+
+### issue から
+
+1. [New issue](https://github.com/yub4-arema/yub4-arema-portfolio/issues/new/choose) で「Links にサイトを追加」を選び、サイト名・URL・一言紹介を書いて送ります
+2. Actions (`.github/workflows/add-link.yml`) が `links.md` に1件足す PR を `add-link/issue-<番号>` ブランチで作り、issue に PR の URL をコメントします
+3. 内容を直したいときは issue を編集します。PR が main の `links.md` から作り直されます
+4. 入力に不備があるとき (URL が http(s) でない、すでに載っている、文字数が多いなど) は、理由を issue にコメントします
+
+- 名前は40文字、一言紹介は60文字まで。アイコン画像はフォームでは付けられないので、必要なら PR で足します
+- `links.md` を書き換えるのは `.github/scripts/add-link.mjs` です。`items` の中の `# 例:` コメントの直前に足すので、このコメントを消すと frontmatter の末尾に足されます
+- Actions が作った PR では CI が自動で動きません (GitHub の仕様)。CI を動かしたいときは PR を一度閉じて開き直します
+- Actions が PR を作るには、リポジトリの Settings → Actions → General で「Allow GitHub Actions to create and approve pull requests」をオンにしておく必要があります
+
+### PR から
+
+`src/content/links.md` の `items` に1件足して PR を出します。
+
+```yaml
+- name: サイト名
+  href: https://example.com/
+  description: 一言紹介 # 省略するとドメインが出る
+  image: /photos/friends/xxx.png # 省略すると頭文字が出る。画像は public/photos/friends/ に置く
+```
+
+PR では CI (`pnpm lint`・`pnpm fmt:check`・`pnpm build`) が動き、`href` が URL でないなどスキーマに合わないとビルドで落ちます。
