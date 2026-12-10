@@ -46,74 +46,76 @@ const filters = [
 >
   <PageBanner />
   <main
-    class="min-h-[calc(100svh-clamp(10rem,28vw,18rem))] bg-paper px-[clamp(1.25rem,4vw,2.5rem)] pt-6 text-ink"
+    class="flex min-h-[calc(100svh-clamp(10rem,28vw,18rem))] flex-col bg-paper px-[clamp(1.25rem,4vw,2.5rem)] pt-6 text-ink"
   >
-    <div class="mx-auto max-w-[720px]">
-      <nav>
-        <a
-          class="inline-flex items-center gap-1.5 text-sm text-ink/70 no-underline hover:text-ink"
-          href="/"
-        >
-          <Icon svg={ArrowLeft} class="size-4" />
-          トップへ戻る
-        </a>
-      </nav>
+    <div class="mx-auto flex w-full max-w-[720px] grow flex-col">
+      <div>
+        <nav>
+          <a
+            class="inline-flex items-center gap-1.5 text-sm text-ink/70 no-underline hover:text-ink"
+            href="/"
+          >
+            <Icon svg={ArrowLeft} class="size-4" />
+            トップへ戻る
+          </a>
+        </nav>
 
-      {
-        filters.map(({ id }, index) => (
-          <input
-            id={id}
-            type="radio"
-            name="article-filter"
-            class="sr-only"
-            checked={index === 0}
-            autocomplete="off"
-          />
-        ))
-      }
+        {
+          filters.map(({ id }, index) => (
+            <input
+              id={id}
+              type="radio"
+              name="article-filter"
+              class="sr-only"
+              checked={index === 0}
+              autocomplete="off"
+            />
+          ))
+        }
 
-      <header class="mt-10 mb-6">
-        <h1 class="m-0 text-[clamp(1.6rem,4vw,2rem)] font-bold">記事一覧</h1>
-        <p class="mt-2 mb-6 text-[0.95rem] leading-7 text-ink/70">
-          公開した記事をまとめています。
-        </p>
+        <header class="mt-10 mb-6">
+          <h1 class="m-0 text-[clamp(1.6rem,4vw,2rem)] font-bold">記事一覧</h1>
+          <p class="mt-2 mb-6 text-[0.95rem] leading-7 text-ink/70">
+            公開した記事をまとめています。
+          </p>
 
-        <div class="flex flex-wrap gap-5" aria-label="サービスで絞り込み">
-          {
-            filters.map(({ id, label, labelClass }) => (
-              <label
-                for={id}
-                class:list={[
-                  "cursor-pointer text-sm text-ink/50 outline-offset-4 outline-ink/50 hover:text-ink",
-                  labelClass,
-                ]}
-              >
-                {label}
-              </label>
-            ))
-          }
-        </div>
-      </header>
+          <div class="flex flex-wrap gap-5" aria-label="サービスで絞り込み">
+            {
+              filters.map(({ id, label, labelClass }) => (
+                <label
+                  for={id}
+                  class:list={[
+                    "cursor-pointer text-sm text-ink/50 outline-offset-4 outline-ink/50 hover:text-ink",
+                    labelClass,
+                  ]}
+                >
+                  {label}
+                </label>
+              ))
+            }
+          </div>
+        </header>
 
-      <section>
-        <div id="all-articles-list">
-          {
-            articleList.map(({ title, href, date, service }) => (
-              <Article
-                title={title}
-                href={href}
-                date={date}
-                service={service}
-              />
-            ))
-          }
-        </div>
-        <p
-          class="my-4 hidden text-[0.95rem] text-ink/50 [#filter-note:checked~section:not(:has(a[data-service='note'_i]))_&]:block [#filter-sizume:checked~section:not(:has(a[data-service='Sizu.me'_i]))_&]:block [#filter-zenn:checked~section:not(:has(a[data-service='Zenn'_i]))_&]:block"
-        >
-          該当する記事はまだありません。
-        </p>
-      </section>
+        <section>
+          <div id="all-articles-list">
+            {
+              articleList.map(({ title, href, date, service }) => (
+                <Article
+                  title={title}
+                  href={href}
+                  date={date}
+                  service={service}
+                />
+              ))
+            }
+          </div>
+          <p
+            class="my-4 hidden text-[0.95rem] text-ink/50 [#filter-note:checked~section:not(:has(a[data-service='note'_i]))_&]:block [#filter-sizume:checked~section:not(:has(a[data-service='Sizu.me'_i]))_&]:block [#filter-zenn:checked~section:not(:has(a[data-service='Zenn'_i]))_&]:block"
+          >
+            該当する記事はまだありません。
+          </p>
+        </section>
+      </div>
 
       <Footer />
     </div>

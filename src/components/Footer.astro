@@ -6,31 +6,34 @@ const profile = (await getProfile()).data;
 const links = (await getSnsLinks()).map(({ name, href }) => ({ label: name, href }));
 ---
 
-<footer class="mx-auto mt-12 max-w-[1040px] border-t border-ink/10 px-2 pt-7 pb-10 sm:mt-18">
-  <div
-    class="flex flex-col items-center gap-x-6 gap-y-4 text-center text-sm text-ink/50 sm:flex-row sm:flex-wrap sm:justify-between sm:text-left"
-  >
-    <div class="flex items-center gap-2">
-      <span class="font-bold text-ink">{profile.name}</span>
-      <span class="opacity-45">·</span>
-      <span>{profile.handle}</span>
+<!-- 縦 flex の親の中では mt-auto で画面の下端に寄る。上の余白は pt で取る -->
+<div class="mt-auto pt-12 sm:pt-18">
+  <footer class="mx-auto max-w-[1040px] border-t border-ink/10 px-2 pt-7 pb-10">
+    <div
+      class="flex flex-col items-center gap-x-6 gap-y-4 text-center text-sm text-ink/50 sm:flex-row sm:flex-wrap sm:justify-between sm:text-left"
+    >
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-ink">{profile.name}</span>
+        <span class="opacity-45">·</span>
+        <span>{profile.handle}</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-4.5" aria-label="SNSリンク">
+        {
+          links.map(({ label, href }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink/70 no-underline transition-colors hover:text-ink"
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <p class="m-0 text-xs opacity-75">© {year} yub4-arema</p>
     </div>
-
-    <nav class="flex flex-wrap items-center gap-4.5" aria-label="SNSリンク">
-      {
-        links.map(({ label, href }) => (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-ink/70 no-underline transition-colors hover:text-ink"
-          >
-            {label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <p class="m-0 text-xs opacity-75">© {year} yub4-arema</p>
-  </div>
-</footer>
+  </footer>
+</div>
