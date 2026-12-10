@@ -9,11 +9,33 @@ import { getAllArticles } from "../../lib/articles";
 
 const articleList = await getAllArticles();
 
+// 絞り込みは隠しラジオボタンと CSS で動かす (JS なしでも使える)。
+// Tailwind がクラスを拾えるように、各フィルターのクラスは文字列のまま書く
 const filters = [
-  { value: "all", label: "すべて" },
-  { value: "Zenn", label: "Zenn" },
-  { value: "note", label: "note" },
-  { value: "Sizu.me", label: "Sizu.me" },
+  {
+    id: "filter-all",
+    label: "すべて",
+    labelClass:
+      "[#filter-all:checked~header_&]:font-bold [#filter-all:checked~header_&]:text-ink [#filter-all:focus-visible~header_&]:outline-2",
+  },
+  {
+    id: "filter-zenn",
+    label: "Zenn",
+    labelClass:
+      "[#filter-zenn:checked~header_&]:font-bold [#filter-zenn:checked~header_&]:text-ink [#filter-zenn:focus-visible~header_&]:outline-2",
+  },
+  {
+    id: "filter-note",
+    label: "note",
+    labelClass:
+      "[#filter-note:checked~header_&]:font-bold [#filter-note:checked~header_&]:text-ink [#filter-note:focus-visible~header_&]:outline-2",
+  },
+  {
+    id: "filter-sizume",
+    label: "Sizu.me",
+    labelClass:
+      "[#filter-sizume:checked~header_&]:font-bold [#filter-sizume:checked~header_&]:text-ink [#filter-sizume:focus-visible~header_&]:outline-2",
+  },
 ];
 ---
 
@@ -37,6 +59,19 @@ const filters = [
         </a>
       </nav>
 
+      {
+        filters.map(({ id }, index) => (
+          <input
+            id={id}
+            type="radio"
+            name="article-filter"
+            class="sr-only"
+            checked={index === 0}
+            autocomplete="off"
+          />
+        ))
+      }
+
       <header class="mt-10 mb-6">
         <h1 class="m-0 text-[clamp(1.6rem,4vw,2rem)] font-bold">記事一覧</h1>
         <p class="mt-2 mb-6 text-[0.95rem] leading-7 text-ink/70">
@@ -45,15 +80,16 @@ const filters = [
 
         <div class="flex flex-wrap gap-5" aria-label="サービスで絞り込み">
           {
-            filters.map(({ value, label }) => (
-              <button
-                class="filter-btn cursor-pointer border-none bg-transparent p-0 text-sm text-ink/50 hover:text-ink aria-pressed:font-bold aria-pressed:text-ink"
-                data-filter={value}
-                aria-pressed={value === "all" ? "true" : "false"}
-                type="button"
+            filters.map(({ id, label, labelClass }) => (
+              <label
+                for={id}
+                class:list={[
+                  "cursor-pointer text-sm text-ink/50 outline-offset-4 outline-ink/50 hover:text-ink",
+                  labelClass,
+                ]}
               >
                 {label}
-              </button>
+              </label>
             ))
           }
         </div>
@@ -72,7 +108,9 @@ const filters = [
             ))
           }
         </div>
-        <p class="my-4 text-[0.95rem] text-ink/50" id="empty-filter-msg" hidden>
+        <p
+          class="my-4 hidden text-[0.95rem] text-ink/50 [#filter-note:checked~section:not(:has(a[data-service='note'_i]))_&]:block [#filter-sizume:checked~section:not(:has(a[data-service='Sizu.me'_i]))_&]:block [#filter-zenn:checked~section:not(:has(a[data-service='Zenn'_i]))_&]:block"
+        >
           該当する記事はまだありません。
         </p>
       </section>
@@ -85,39 +123,6 @@ const filters = [
     import { createArticleRow, type ArticleItem } from "../../lib/articleRow";
 
     const listEl = document.getElementById("all-articles-list");
-    const emptyMsg = document.getElementById("empty-filter-msg");
-    const filterButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>(".filter-btn")
-    );
-    let activeFilter = "all";
-
-    function applyFilter(filter: string) {
-      activeFilter = filter;
-      for (const btn of filterButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
-      }
-      if (!listEl) return;
-
-      const items = Array.from(listEl.querySelectorAll<HTMLElement>("a"));
-      let visibleCount = 0;
-      for (const item of items) {
-        const service = item.dataset.service ?? "";
-        const match =
-          filter === "all" || service.toLowerCase() === filter.toLowerCase();
-        item.hidden = !match;
-        if (match) visibleCount++;
-      }
-
-      if (emptyMsg) {
-        emptyMsg.hidden = visibleCount > 0;
-      }
-    }
-
-    for (const btn of filterButtons) {
-      btn.addEventListener("click", () => {
-        applyFilter(btn.dataset.filter ?? "all");
-      });
-    }
 
     async function refreshAllArticles() {
       if (!listEl) return;
@@ -134,8 +139,8 @@ const filters = [
         const nextLinks = articles.map((item) => item.href);
         if (JSON.stringify(currentLinks) === JSON.stringify(nextLinks)) return;
 
+        // 絞り込みは CSS で効くので、行を差し替えるだけでよい
         listEl.replaceChildren(...articles.map(createArticleRow));
-        applyFilter(activeFilter);
       } catch {
         // 静的ビルド済みの記事がそのまま表示されるため安全にフォールバック
       }

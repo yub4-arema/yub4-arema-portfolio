@@ -64,6 +64,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない
 - **記事一覧の行の見た目を変える:** `src/lib/articleRow.ts` だけを直す。トップと記事一覧のスクリプトも同じクラスを使っている
+- **記事一覧の絞り込み:** JS を使わず、隠しラジオボタン (`#filter-*`) と CSS で動かしている。サービスを足すときは `articles/index.astro` の `filters` と、`articleRow.ts` の行のクラス・空のときの文言のクラスに同じ形で足す
 
 ## SEO
 
