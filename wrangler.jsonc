@@ -7,6 +7,8 @@
   "observability": {
     "enabled": true,
   },
+  // main 以外のブランチのビルドで動く wrangler preview に必要 (中身は空でよい)
+  "previews": {},
   "assets": {
     "binding": "ASSETS",
     "directory": "dist",
