@@ -6,10 +6,12 @@ import { Moon, Sun } from "lucide-static";
 import Icon from "./Icon.astro";
 ---
 
+<!-- sr-only だけだとページの先頭に置かれ、ラベルを押してフォーカスが移ったときに先頭までスクロールしてしまう。
+     画面に固定してボタンと同じ位置に置き、フォーカスが移ってもスクロールしないようにする -->
 <input
   id="theme-toggle"
   type="checkbox"
-  class="sr-only"
+  class="sr-only fixed! top-4 right-4"
   autocomplete="off"
   aria-label="ダークモードを切り替える"
 />
