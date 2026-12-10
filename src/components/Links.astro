@@ -5,9 +5,8 @@ import { getFriendSites } from "../lib/content";
 
 const friendSites = await getFriendSites();
 
-// 相互リンクの受付。issue フォーム (.github/ISSUE_TEMPLATE/add-link.yml) を直接開く
-const requestUrl =
-  "https://github.com/yub4-arema/yub4-arema-portfolio/issues/new?template=add-link.yml";
+// 相互リンクの受付。テンプレなしの新規 issue を開く
+const requestUrl = "https://github.com/yub4-arema/yub4-arema-portfolio/issues/new";
 ---
 
 {

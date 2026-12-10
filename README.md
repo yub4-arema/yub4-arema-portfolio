@@ -64,4 +64,4 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 ## Links の追加を受け付ける
 
-Links の下に「相互リンクは GitHub の issue からどうぞ。」と出し、issue フォーム「相互リンク」(`.github/ISSUE_TEMPLATE/add-link.yml`、サイト名と URL だけ) を開くリンクを置いています (`src/components/Links.astro`)。届いた issue を見て `src/content/links.md` の `items` に手で足します。
+Links の下に「相互リンクは GitHub の issue からどうぞ。」と出し、新規 issue を開くリンクを置いています (`src/components/Links.astro`)。テンプレートは無く、依頼する人がサイト名や URL を自由に書きます。届いた issue を見て `src/content/links.md` の `items` に手で足します。
