@@ -64,29 +64,16 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 ## Links の追加を受け付ける
 
-トップ最下部の Links (`src/content/links.md`) には、issue か PR でサイトを足せます。どちらも main にマージされるとサイトに出ます。Links の下には「相互リンク歓迎です。GitHub の issue から追加を頼めます。」と出し、issue フォームを直接開くリンクを置いています (`src/components/Links.astro`)。
+トップ最下部の Links (`src/content/links.md`) は、ほかの人から issue で追加の依頼を受けます。Links の下には「相互リンク歓迎です。GitHub の issue から追加を頼めます。」と出し、issue フォームを直接開くリンクを置いています (`src/components/Links.astro`)。
 
-### issue から
-
-1. [New issue](https://github.com/yub4-arema/yub4-arema-portfolio/issues/new/choose) で「Links にサイトを追加」を選び、サイト名・URL・一言紹介を書いて送ります
-2. Actions (`.github/workflows/add-link.yml`) が `links.md` に1件足す PR を `add-link/issue-<番号>` ブランチで作り、issue に PR の URL をコメントします
-3. 内容を直したいときは issue を編集します。PR が main の `links.md` から作り直されます
-4. 入力に不備があるとき (URL が http(s) でない、すでに載っている、文字数が多いなど) は、理由を issue にコメントします
-
-- 名前は40文字、一言紹介は60文字まで。アイコン画像はフォームでは付けられないので、必要なら PR で足します
-- `links.md` を書き換えるのは `.github/scripts/add-link.mjs` です。`items` の中の `# 例:` コメントの直前に足すので、このコメントを消すと frontmatter の末尾に足されます
-- Actions が作った PR では CI が自動で動きません (GitHub の仕様)。CI を動かしたいときは PR を一度閉じて開き直します
-- Actions が PR を作るには、リポジトリの Settings → Actions → General で「Allow GitHub Actions to create and approve pull requests」をオンにしておく必要があります
-
-### PR から
-
-`src/content/links.md` の `items` に1件足して PR を出します。
+1. 依頼する人は [New issue](https://github.com/yub4-arema/yub4-arema-portfolio/issues/new/choose) で「Links にサイトを追加」を選び、サイト名・URL・一言紹介を書いて送ります (フォームは `.github/ISSUE_TEMPLATE/add-link.yml`)
+2. 届いた issue を見て、`src/content/links.md` の `items` に1件足して main に push します。コミットメッセージに `Closes #<issue 番号>` を入れると issue も閉じます
 
 ```yaml
-- name: サイト名
-  href: https://example.com/
-  description: 一言紹介 # 省略するとドメインが出る
+- name: サイト名 # フォームの「サイト名」
+  href: https://example.com/ # フォームの「サイトの URL」
+  description: 一言紹介 # フォームの「一言紹介」。省略するとドメインが出る
   image: /photos/friends/xxx.png # 省略すると頭文字が出る。画像は public/photos/friends/ に置く
 ```
 
-PR では CI (`pnpm lint`・`pnpm fmt:check`・`pnpm build`) が動き、`href` が URL でないなどスキーマに合わないとビルドで落ちます。
+`href` が URL でないなどスキーマ (`src/content.config.ts`) に合わないと `pnpm build` で落ちます。

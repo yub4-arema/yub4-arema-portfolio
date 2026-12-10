@@ -1,19 +1,16 @@
 name: Links にサイトを追加
-description: トップ最下部の Links に個人サイトを載せる依頼。送ると links.md を直す PR が自動で作られる
+description: トップ最下部の Links に個人サイトを載せる依頼
 title: "[Link] "
 body:
   - type: markdown
     attributes:
       value: |
-        トップ最下部の Links に載せるサイトを書いてください。送ると Actions が `src/content/links.md` に1件足す PR を作ります。PR が main にマージされるとサイトに出ます。
-
-        - 内容を直したいときは、この issue を編集すると PR も作り直されます
-        - アイコン画像を付けたいときは、PR で `public/` に画像を置いて `image` を足してください (このフォームでは付けられません)
+        トップ最下部の Links に載せたいサイトを書いてください。確認してから `src/content/links.md` に足します。
   - type: input
     id: name
     attributes:
       label: サイト名
-      description: Links に太字で出る名前 (40文字まで)
+      description: Links に太字で出る名前
       placeholder: 湯葉あれまのサイト
     validations:
       required: true
@@ -29,7 +26,7 @@ body:
     id: description
     attributes:
       label: 一言紹介
-      description: 名前の下に小さく出る一言 (60文字まで)。空ならドメインが出る
+      description: 名前の下に小さく出る一言。空ならドメインが出る
       placeholder: 作ったものを置いています
     validations:
       required: false
