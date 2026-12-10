@@ -4,44 +4,59 @@ import Icon from "./Icon.astro";
 import { getFriendSites } from "../lib/content";
 
 const friendSites = await getFriendSites();
+
+// 相互リンクの受付。issue フォーム (.github/ISSUE_TEMPLATE/add-link.yml) を直接開く
+const requestUrl =
+  "https://github.com/yub4-arema/yub4-arema-portfolio/issues/new?template=add-link.yml";
 ---
 
-<ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
-  {
-    friendSites.map(({ name, href, description, image }) => (
-      <li class="border-b border-ink/10">
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener"
-          class="group flex items-center gap-4 py-3 text-inherit no-underline"
-        >
-          {image ? (
-            <img
-              src={image}
-              alt=""
-              class="size-11 shrink-0 rounded-lg border border-ink/10 object-cover"
-              loading="lazy"
+{
+  friendSites.length > 0 && (
+    <ul class="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
+      {friendSites.map(({ name, href, description, image }) => (
+        <li class="border-b border-ink/10">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-4 py-3 text-inherit no-underline"
+          >
+            {image ? (
+              <img
+                src={image}
+                alt=""
+                class="size-11 shrink-0 rounded-lg border border-ink/10 object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-ink/[0.05] font-bold text-ink/50">
+                {name[0]}
+              </span>
+            )}
+            <span class="min-w-0 flex-1">
+              <span class="block truncate font-bold group-hover:underline group-hover:underline-offset-4">
+                {name}
+              </span>
+              <span class="block truncate text-xs text-ink/50">
+                {description ?? new URL(href).host}
+              </span>
+            </span>
+            <Icon
+              svg={ArrowUpRight}
+              class="size-4 text-ink/30 transition-colors group-hover:text-ink/70"
             />
-          ) : (
-            <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-ink/[0.05] font-bold text-ink/50">
-              {name[0]}
-            </span>
-          )}
-          <span class="min-w-0 flex-1">
-            <span class="block truncate font-bold group-hover:underline group-hover:underline-offset-4">
-              {name}
-            </span>
-            <span class="block truncate text-xs text-ink/50">
-              {description ?? new URL(href).host}
-            </span>
-          </span>
-          <Icon
-            svg={ArrowUpRight}
-            class="size-4 text-ink/30 transition-colors group-hover:text-ink/70"
-          />
-        </a>
-      </li>
-    ))
-  }
-</ul>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<p class="m-0 mt-4 text-sm text-ink/50">
+  相互リンク歓迎です。<a
+    href={requestUrl}
+    target="_blank"
+    rel="noopener"
+    class="text-inherit underline underline-offset-4 hover:text-ink/70">GitHub の issue</a
+  >から追加を頼めます。
+</p>

@@ -57,14 +57,14 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 - **プロフィール:** `src/content/profile.md` の frontmatter を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
-- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)。issue や PR からも追加できます ([Links の追加を受け付ける](#links-の追加を受け付ける))
+- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空でも見出しと相互リンクの案内は出ます)。issue や PR からも追加できます ([Links の追加を受け付ける](#links-の追加を受け付ける))
 - **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
 - **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)
 
 ## Links の追加を受け付ける
 
-トップ最下部の Links (`src/content/links.md`) には、issue か PR でサイトを足せます。どちらも main にマージされるとサイトに出ます。
+トップ最下部の Links (`src/content/links.md`) には、issue か PR でサイトを足せます。どちらも main にマージされるとサイトに出ます。Links の下には「相互リンク歓迎です。GitHub の issue から追加を頼めます。」と出し、issue フォームを直接開くリンクを置いています (`src/components/Links.astro`)。
 
 ### issue から
 
