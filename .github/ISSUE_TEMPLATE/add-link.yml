@@ -1,32 +1,16 @@
-name: Links にサイトを追加
-description: トップ最下部の Links に個人サイトを載せる依頼
+name: 相互リンク
+description: Links にサイトを載せる
 title: "[Link] "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        トップ最下部の Links に載せたいサイトを書いてください。確認してから `src/content/links.md` に足します。
   - type: input
     id: name
     attributes:
       label: サイト名
-      description: Links に太字で出る名前
-      placeholder: 湯葉あれまのサイト
     validations:
       required: true
   - type: input
     id: href
     attributes:
-      label: サイトの URL
-      description: http:// か https:// で始まる URL
-      placeholder: https://example.com/
+      label: URL
     validations:
       required: true
-  - type: input
-    id: description
-    attributes:
-      label: 一言紹介
-      description: 名前の下に小さく出る一言。空ならドメインが出る
-      placeholder: 作ったものを置いています
-    validations:
-      required: false

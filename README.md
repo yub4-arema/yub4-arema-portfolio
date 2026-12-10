@@ -64,16 +64,4 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 ## Links の追加を受け付ける
 
-トップ最下部の Links (`src/content/links.md`) は、ほかの人から issue で追加の依頼を受けます。Links の下には「相互リンク歓迎です。GitHub の issue から追加を頼めます。」と出し、issue フォームを直接開くリンクを置いています (`src/components/Links.astro`)。
-
-1. 依頼する人は [New issue](https://github.com/yub4-arema/yub4-arema-portfolio/issues/new/choose) で「Links にサイトを追加」を選び、サイト名・URL・一言紹介を書いて送ります (フォームは `.github/ISSUE_TEMPLATE/add-link.yml`)
-2. 届いた issue を見て、`src/content/links.md` の `items` に1件足して main に push します。コミットメッセージに `Closes #<issue 番号>` を入れると issue も閉じます
-
-```yaml
-- name: サイト名 # フォームの「サイト名」
-  href: https://example.com/ # フォームの「サイトの URL」
-  description: 一言紹介 # フォームの「一言紹介」。省略するとドメインが出る
-  image: /photos/friends/xxx.png # 省略すると頭文字が出る。画像は public/photos/friends/ に置く
-```
-
-`href` が URL でないなどスキーマ (`src/content.config.ts`) に合わないと `pnpm build` で落ちます。
+Links の下に「相互リンクは GitHub の issue からどうぞ。」と出し、issue フォーム「相互リンク」(`.github/ISSUE_TEMPLATE/add-link.yml`、サイト名と URL だけ) を開くリンクを置いています (`src/components/Links.astro`)。届いた issue を見て `src/content/links.md` の `items` に手で足します。
