@@ -60,7 +60,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
         <header class="mt-10">
           <h1 class="m-0 text-[clamp(1.9rem,5vw,2.75rem)] font-bold">{title}</h1>
           <p class="mt-3 mb-0 text-lg leading-8 text-ink/70">{summary}</p>
-          {tags.length > 0 && <p class="mt-3 mb-0 text-sm text-ink/50">{tags.join(" / ")}</p>}
+          {tags.length > 0 && <p class="mt-3 mb-0 text-sm text-ink/60">{tags.join(" / ")}</p>}
 
           {
             (url || extraLinks.length > 0) && (
@@ -107,7 +107,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
                 <img
                   src={image}
                   alt={`${title} のスクリーンショット`}
-                  class="block w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+                  class="block w-full rounded-lg"
                 />
               </div>
             )

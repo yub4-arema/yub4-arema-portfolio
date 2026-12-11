@@ -29,7 +29,7 @@ const twitterUrl = (await getSnsLinks()).find((link) => link.name === "X")?.href
                 loading="lazy"
               />
             ) : (
-              <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-ink/[0.05] font-bold text-ink/50">
+              <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-ink/[0.05] font-bold text-ink/60">
                 {name[0]}
               </span>
             )}
@@ -37,7 +37,7 @@ const twitterUrl = (await getSnsLinks()).find((link) => link.name === "X")?.href
               <span class="block truncate font-bold group-hover:underline group-hover:underline-offset-4">
                 {name}
               </span>
-              <span class="block truncate text-xs text-ink/50">
+              <span class="block truncate text-xs text-ink/60">
                 {description ?? new URL(href).host}
               </span>
             </span>
@@ -52,7 +52,7 @@ const twitterUrl = (await getSnsLinks()).find((link) => link.name === "X")?.href
   )
 }
 
-<p class="m-0 mt-4 text-sm text-ink/50">
+<p class="m-0 mt-4 text-sm text-ink/60">
   相互リンク →
   <a
     href={requestUrl}
