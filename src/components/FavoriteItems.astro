@@ -36,7 +36,7 @@ const linkAttrs = (href?: string) =>
               <p class="m-0 line-clamp-2 text-xs leading-5 text-ink/70 group-hover:text-ink">
                 {title}
               </p>
-              {sub && <p class="m-0 truncate text-xs leading-5 text-ink/50">{sub}</p>}
+              {sub && <p class="m-0 truncate text-xs leading-5 text-ink/60">{sub}</p>}
             </div>
           </Tag>
         </li>
@@ -78,7 +78,7 @@ const linkAttrs = (href?: string) =>
               <p class="m-0 truncate text-sm font-medium group-hover:underline group-hover:underline-offset-4">
                 {title}
               </p>
-              {sub && <p class="m-0 truncate text-xs text-ink/50">{sub}</p>}
+              {sub && <p class="m-0 truncate text-xs text-ink/60">{sub}</p>}
             </div>
           </Tag>
         </li>
@@ -102,11 +102,11 @@ const linkAttrs = (href?: string) =>
                 loading="lazy"
               />
             ) : (
-              <div class="grid aspect-square w-full place-items-center rounded-md bg-ink/[0.05] text-xs text-ink/50">
+              <div class="grid aspect-square w-full place-items-center rounded-md bg-ink/[0.05] text-xs text-ink/60">
                 {title}
               </div>
             )}
-            <p class="mt-1.5 mb-0 h-4 truncate text-xs text-ink/50">{sub}</p>
+            <p class="mt-1.5 mb-0 h-4 truncate text-xs text-ink/60">{sub}</p>
           </Tag>
         </li>
       );

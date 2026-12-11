@@ -29,7 +29,7 @@ const { slug, title, summary, image, tags = [], heading: Heading = "h3" } = Astr
           loading="lazy"
         />
       ) : (
-        <div class="grid aspect-video place-items-center text-sm text-ink/40">
+        <div class="grid aspect-video place-items-center text-sm text-ink/60">
           No Image
         </div>
       )
@@ -43,7 +43,7 @@ const { slug, title, summary, image, tags = [], heading: Heading = "h3" } = Astr
       {title}
     </Heading>
     <p class="mt-1 mb-0 text-sm leading-6 text-ink/70 md:mt-2 md:text-[0.95rem] md:leading-7">{summary}</p>
-    {tags.length > 0 && <p class="mt-1 mb-0 text-xs text-ink/50 md:mt-2 md:text-sm">{tags.join(" / ")}</p>}
+    {tags.length > 0 && <p class="mt-1 mb-0 text-xs text-ink/60 md:mt-2 md:text-sm">{tags.join(" / ")}</p>}
     <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold md:mt-3 md:text-sm text-ink/70 group-hover:text-ink">
       詳しく見る
       <Icon svg={ArrowRight} class="size-4" />
