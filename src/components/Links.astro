@@ -1,12 +1,13 @@
 ---
 import { ArrowUpRight } from "lucide-static";
 import Icon from "./Icon.astro";
-import { getFriendSites } from "../lib/content";
+import { getFriendSites, getSnsLinks } from "../lib/content";
 
 const friendSites = await getFriendSites();
 
-// 相互リンクの受付。テンプレなしの新規 issue を開く
+// 相互リンクの受付先。GitHub はテンプレなしの新規 issue、Twitter は sns.md の X
 const requestUrl = "https://github.com/yub4-arema/yub4-arema-portfolio/issues/new";
+const twitterUrl = (await getSnsLinks()).find((link) => link.name === "X")?.href;
 ---
 
 {
@@ -52,10 +53,24 @@ const requestUrl = "https://github.com/yub4-arema/yub4-arema-portfolio/issues/ne
 }
 
 <p class="m-0 mt-4 text-sm text-ink/50">
-  相互リンクは<a
+  相互リンク →
+  <a
     href={requestUrl}
     target="_blank"
     rel="noopener"
-    class="text-inherit underline underline-offset-4 hover:text-ink/70">GitHub の issue</a
-  >からどうぞ。
+    class="text-inherit underline underline-offset-4 hover:text-ink/70">GitHub issue</a
+  >
+  {
+    twitterUrl && (
+      <>
+        or
+        <a
+          href={twitterUrl}
+          target="_blank"
+          rel="noopener"
+          class="text-inherit underline underline-offset-4 hover:text-ink/70">Twitter</a
+        >
+      </>
+    )
+  }
 </p>

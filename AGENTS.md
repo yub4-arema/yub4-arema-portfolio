@@ -59,7 +59,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **プロフィール / 所属を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン・所属) を編集する
 - **作品を追加:** `src/content/works/_template.md` をコピーして `<slug>.md` を作る (`_` 始まりは除外される)。`/works/<slug>` とトップの Works に出る
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
-- **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空でも見出しと相互リンクの案内 (新規 issue へのリンク、`Links.astro`) は出る。ほかの人は Links 下のリンクから普通の issue (テンプレなし) で頼む。届いた依頼のサイト名と URL を `name`・`href` に写して手で足す
+- **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空でも見出しと相互リンクの案内「相互リンク → GitHub issue or Twitter」(`Links.astro`。Twitter は `sns.md` の X を使う) は出る。ほかの人は普通の issue (テンプレなし) か Twitter で頼む。届いた依頼のサイト名と URL を `name`・`href` に写して手で足す
 - **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない
