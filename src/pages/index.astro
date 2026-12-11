@@ -12,7 +12,6 @@ import Favorites from "../components/Favorites.astro";
 import { getCollection } from "astro:content";
 import { getAllArticles } from "../lib/articles";
 import {
-    getFriendSites,
     getProfile,
     getSnsLinks,
     getTimeline,
@@ -54,7 +53,6 @@ const timeline = await getTimeline();
 
 // アイコンがあるものだけ Hero に並べる
 const heroLinks = (await getSnsLinks()).filter((link) => link.icon);
-const hasFriendSites = (await getFriendSites()).length > 0;
 
 const FEATURED_WORK_COUNT = 3;
 const works = (await getCollection("works")).toSorted(
@@ -204,12 +202,10 @@ const subSectionTitle = "m-0 mb-5 text-[1.35rem] font-bold tracking-wide";
                 </ol>
             </section>
 
-            {hasFriendSites && (
-                <section>
-                    <h2 class={subSectionTitle}>Links</h2>
-                    <Links />
-                </section>
-            )}
+            <section>
+                <h2 class={subSectionTitle}>Links</h2>
+                <Links />
+            </section>
         </div>
 
         <Footer />

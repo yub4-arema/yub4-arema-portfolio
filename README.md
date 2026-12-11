@@ -57,7 +57,11 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 - **プロフィール:** `src/content/profile.md` の frontmatter を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
-- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空ならセクションごと非表示)
+- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空でも見出しと相互リンクの案内は出ます)。issue や PR からも追加できます ([Links の追加を受け付ける](#links-の追加を受け付ける))
 - **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
 - **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)
+
+## Links の追加を受け付ける
+
+Links の下に「相互リンク → GitHub issue or Twitter」と出しています (`src/components/Links.astro`)。GitHub issue は新規 issue (テンプレートなし。依頼する人がサイト名や URL を自由に書く)、Twitter は `src/content/sns.md` の X のリンクです。届いた依頼を見て `src/content/links.md` の `items` に手で足します。
