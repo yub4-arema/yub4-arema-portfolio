@@ -110,22 +110,16 @@ const sns = defineCollection({
   }),
 });
 
-// ほかの人の個人サイト。トップ最下部の Links に出る
+// ほかの人の個人サイト。src/content/links/<名前>.yml を1つ置くと、トップ最下部の Links に1件増える (_始まりはテンプレ扱い)
 const links = defineCollection({
-  loader: glob({ pattern: "links.md", base: "./src/content" }),
+  loader: glob({ pattern: ["*.yml", "!_*.yml"], base: "./src/content/links" }),
   schema: z.object({
-    items: z
-      .array(
-        z.object({
-          name: z.string(),
-          href: z.string().url(),
-          // 一言紹介。無ければドメインを出す
-          description: z.string().optional(),
-          // public/ からのパス。無ければ頭文字で代用
-          image: z.string().optional(),
-        }),
-      )
-      .default([]),
+    name: z.string(),
+    href: z.string().url(),
+    // 一言紹介。無ければドメインを出す
+    description: z.string().optional(),
+    // public/ からのパス。無ければ頭文字で代用
+    image: z.string().optional(),
   }),
 });
 

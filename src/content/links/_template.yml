@@ -1,0 +1,7 @@
+# 相互リンクは1人1ファイルです。ファイル名を「あなたの名前.yml」(半角英数字) にして、下を書き換えて PR を作ってください。
+name: サイト名
+href: https://example.com/
+# 一言紹介 (省略するとドメインが出ます)
+# description: 一言紹介
+# アイコン (省略すると頭文字が出ます。画像は public/photos/friends/ に置いてください)
+# image: /photos/friends/xxx.png

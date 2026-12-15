@@ -1,7 +1,7 @@
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 
-// 1ファイルだけのコレクション (profile / sns / links / timeline) を取り出す
-async function single<C extends "profile" | "sns" | "links" | "timeline">(collection: C) {
+// 1ファイルだけのコレクション (profile / sns / timeline) を取り出す
+async function single<C extends "profile" | "sns" | "timeline">(collection: C) {
   const entry = await getEntry(collection, collection);
   if (!entry) throw new Error(`src/content/${collection}.md が見つからない`);
   return entry;
@@ -13,8 +13,10 @@ export async function getSnsLinks() {
   return (await single("sns")).data.items;
 }
 
+// ファイル名の順に並べる
 export async function getFriendSites() {
-  return (await single("links")).data.items;
+  const entries = await getCollection("links");
+  return entries.toSorted((a, b) => a.id.localeCompare(b.id)).map((entry) => entry.data);
 }
 
 export async function getTimeline() {

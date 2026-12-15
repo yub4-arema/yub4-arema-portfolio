@@ -36,7 +36,7 @@ src/
   content/                  Markdown ベースのコンテンツ (スキーマは src/content.config.ts)
     profile.md              プロフィール (frontmatter: Hero の名前・肩書・所属、フッター)
     sns.md                  自分の SNS。Hero のアイコンとフッターで共有
-    links.md                ほかの人の個人サイト (トップ最下部の Links)
+    links/*.yml             ほかの人の個人サイト1人 = 1ファイル (トップ最下部の Links)
     timeline.md             経歴 (date の昇順で並ぶ)
     works/*.md              作品1つ = 1ファイル
     favorites/*.md          好きなものの分類1つ = 1ファイル (漫画・音楽など)
@@ -58,7 +58,7 @@ docs/color-paret.md         配色メモ。色を足すときは global.css の 
 - **プロフィール / 所属を変える:** `src/content/profile.md` の frontmatter (名前・肩書・アイコン・所属) を編集する
 - **作品を追加:** `src/content/works/_template.md` をコピーして `<slug>.md` を作る (`_` 始まりは除外される)。`/works/<slug>` とトップの Works に出る
 - **SNS を追加:** `src/content/sns.md` の `items` に1件足す。アイコンは `public/icons/` (`icon` 省略時はフッターのみに出る)
-- **Links (ほかの人のサイト) を追加:** `src/content/links.md` の `items` に1件足す。空でも見出しと相互リンクの案内「相互リンク → GitHub PR or Twitter」(`Links.astro`。Twitter は `sns.md` の X を使う) は出る。ほかの人は `links.md` を編集する PR (書き方は同ファイルの冒頭) か Twitter で頼む。Twitter で届いた依頼は手で足す
+- **Links (ほかの人のサイト) を追加:** `src/content/links/_template.yml` をコピーして `<名前>.yml` を作る (`_` 始まりは除外、ファイル名の順に並ぶ)。1件もなくても見出しと相互リンクの案内「相互リンク → GitHub PR or Twitter」(`Links.astro`。Twitter は `sns.md` の X を使う) は出る。ほかの人はテンプレ入りの新規ファイル作成画面から PR を出すか、Twitter で頼む
 - **経歴 (Timeline) を追加:** `src/content/timeline.md` の `items` に1件足す (`date` 順に並ぶ)
 - **好きなものを追加:** `src/content/favorites/<分類>.md` の `items` に足す。画像は `public/photos/favorites/`。音楽 (list) のサムネは正方形で、既定は切らずに収める。正方形のジャケットなどは `crop: true` で拡大して切り抜く
 - **好きなものの分類を増やす:** `src/content/favorites/` に md を1つ作る。`display` で見せ方 (`covers` / `list` / `gallery`) を選び、`order` で並び順を決める。本文に書いた文章は見出しの下に出る。`items` が空の分類は出ない

@@ -37,7 +37,7 @@ src/
   content/                  Markdown ベースのコンテンツ (スキーマ: src/content.config.ts)
     profile.md              プロフィール (frontmatter: Hero/フッター、本文は未使用)
     sns.md                  自分の SNS (Hero のアイコンとフッター)
-    links.md                ほかの人の個人サイト (Links)
+    links/*.yml             ほかの人の個人サイト (1人 = 1ファイル)
     timeline.md             経歴 (date 昇順)
     works/*.md              作品 (1作品 = 1ファイル)
     favorites/*.md          好きなもの (1分類 = 1ファイル)
@@ -57,11 +57,11 @@ wrangler.jsonc              Cloudflare Workers の設定
 
 - **プロフィール:** `src/content/profile.md` の frontmatter を編集します
 - **SNS:** `src/content/sns.md` の `items` に追加・編集します (`icon` 省略時はフッターのみ表示)
-- **Links:** `src/content/links.md` の `items` に追加・編集します (`items` が空でも見出しと相互リンクの案内は出ます)。ほかの人からは PR で受け付けます ([Links の追加を受け付ける](#links-の追加を受け付ける))
+- **Links:** `src/content/links/_template.yml` をコピーして `<名前>.yml` を作ります (1人1ファイル。ファイル名の順に並びます)。ほかの人からは PR で受け付けます ([Links の追加を受け付ける](#links-の追加を受け付ける))
 - **作品 (Works):** `src/content/works/_template.md` をコピーして `<slug>.md` を作ります (`/works/<slug>` が自動生成され、本文中の YouTube URL 行は自動埋め込みされます)
 - **好きなもの:** `src/content/favorites/<分類>.md` を追加・編集します (`display` で `covers` / `list` / `gallery` を指定)
 - **経歴 (Timeline):** `src/content/timeline.md` の `items` に追加・編集します (`date` の昇順で表示)
 
 ## Links の追加を受け付ける
 
-Links の下に「相互リンク → GitHub PR or Twitter」と出しています (`src/components/Links.astro`)。GitHub PR は `src/content/links.md` の編集画面に飛びます (権限がない人は fork して PR を作る流れになります)。書き方は `links.md` の冒頭にあります。Twitter は `src/content/sns.md` の X のリンクで、届いた依頼は `items` に手で足します。
+Links の下に「相互リンク → GitHub PR or Twitter」と出しています (`src/components/Links.astro`)。GitHub PR は、`src/content/links/_template.yml` の中身が入った新規ファイル作成画面に飛びます (権限がない人は fork して PR を作る流れになります)。Twitter は `src/content/sns.md` の X のリンクで、届いた依頼は手でファイルを足します。
