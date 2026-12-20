@@ -48,6 +48,25 @@ items:
   - title: SPIN
     sub: Kroi
     href: https://youtu.be/smFp0sksH84?si=iFOphjVX5IBIRQMj
+  - title: Everlight Chaser
+    sub: SKI:PHIX
+    href: https://youtu.be/V7FbPblnPHI?si=p-xPOSRPsOMXgo0C
+  - title: ふたりシアター
+    sub: いよわ
+    href: https://youtu.be/g9vcqTFV5GQ?si=yZyKoU3ENykl4kqY
+    crop: true
+  - title: Eight Concert Etudes Op. 40 Finale
+    sub: ニコライ・カプースチン
+    href: https://youtu.be/zPbJkiA4UOE?si=xuccb3roAwsiq3OU
+    crop: true
+  - title: 私論理 (いよわ Remix)
+    sub: 花譜
+    href: https://youtu.be/VusYhM8rP5c?si=TD_cO2HhJWDTUjCu
+    crop: true
+  - title: Still in my heart (feat. ぷにぷに電機)
+    sub: PSYQUI
+    href: https://youtu.be/rwxX90-KZOY?si=r-K3h3PelpRqUmlo
+    crop: true
   # 例 (href を足すと別タブで開く):
   # - title: 曲名
   #   sub: アーティスト名
