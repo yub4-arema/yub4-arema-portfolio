@@ -8,12 +8,14 @@ interface Props {
 }
 
 const { name, account, href, icon, bg } = Astro.props;
+const externalAttrs = href.startsWith("mailto:")
+  ? {}
+  : { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <a
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
+  {...externalAttrs}
   aria-label={`${name} (${account})`}
   title={`${name} ${account}`}
   class="sns-icon-link"

@@ -18,6 +18,10 @@ import {
 } from "../lib/content";
 
 const profile = await getProfile();
+const snsLinks = await getSnsLinks();
+const email = snsLinks
+    .find((link) => link.href.startsWith("mailto:"))
+    ?.href.replace(/^mailto:/, "");
 
 // 検索エンジンに「このサイトは誰のものか」を伝える
 const site = Astro.site!.href;
@@ -39,7 +43,10 @@ const structuredData = {
             alternateName: profile.data.handle.replace(/^@/, ""),
             url: site,
             image: new URL(profile.data.avatar, site).href,
-            sameAs: (await getSnsLinks()).map((link) => link.href),
+            ...(email && { email }),
+            sameAs: snsLinks
+                .filter((link) => !link.href.startsWith("mailto:"))
+                .map((link) => link.href),
             affiliation: profile.data.affiliation.map(({ name, href }) => ({
                 "@type": "Organization",
                 name,
@@ -52,7 +59,7 @@ const structuredData = {
 const timeline = await getTimeline();
 
 // アイコンがあるものだけ Hero に並べる
-const heroLinks = (await getSnsLinks()).filter((link) => link.icon);
+const heroLinks = snsLinks.filter((link) => link.icon);
 
 const FEATURED_WORK_COUNT = 3;
 const works = (await getCollection("works")).toSorted(

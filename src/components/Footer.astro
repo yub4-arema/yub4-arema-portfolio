@@ -3,7 +3,13 @@ import { getProfile, getSnsLinks } from "../lib/content";
 
 const year = new Date().getFullYear();
 const profile = (await getProfile()).data;
-const links = (await getSnsLinks()).map(({ name, href }) => ({ label: name, href }));
+const links = (await getSnsLinks()).map(({ name, href }) => ({
+  label: name,
+  href,
+  externalAttrs: href.startsWith("mailto:")
+    ? {}
+    : { target: "_blank", rel: "noopener noreferrer" },
+}));
 ---
 
 <!-- 縦 flex の親の中では mt-auto で画面の下端に寄る。上の余白は pt で取る -->
@@ -18,13 +24,12 @@ const links = (await getSnsLinks()).map(({ name, href }) => ({ label: name, href
         <span>{profile.handle}</span>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-4.5" aria-label="SNSリンク">
+      <nav class="flex flex-wrap items-center gap-4.5" aria-label="SNSと連絡先のリンク">
         {
-          links.map(({ label, href }) => (
+          links.map(({ label, href, externalAttrs }) => (
             <a
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...externalAttrs}
               class="text-ink/70 underline underline-offset-4 transition-colors hover:text-ink"
             >
               {label}

@@ -24,6 +24,10 @@ items:
     account: "@湯葉あれま"
     href: https://www.youtube.com/@湯葉あれま
     icon: /icons/youtube-icon.svg
+  - name: Email
+    account: contact@yub4-arema.dev
+    href: mailto:contact@yub4-arema.dev
+    icon: /icons/mail.svg
   - name: Sizu.me
     account: yub4_arema
     href: https://sizu.me/yub4_arema
