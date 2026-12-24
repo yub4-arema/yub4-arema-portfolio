@@ -27,7 +27,6 @@ items:
   - name: Email
     account: contact@yub4-arema.dev
     href: mailto:contact@yub4-arema.dev
-    icon: /icons/mail.svg
   - name: Sizu.me
     account: yub4_arema
     href: https://sizu.me/yub4_arema
