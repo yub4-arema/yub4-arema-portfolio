@@ -31,6 +31,10 @@ items:
     sub: 尾瀬之高
     href: https://manga.nicovideo.jp/comic/73319
     anilist: 212996
+  - title: ジョジョの奇妙な冒険 スティール・ボール・ラン
+    sub: 荒木飛呂彦
+    href: https://jojo-portal.com/
+    anilist: 31706
   # 例:
   # - title: 作品名
   #   sub: 作者名
