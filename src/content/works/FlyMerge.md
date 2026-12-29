@@ -7,7 +7,7 @@ links:
 #   - url: https://youtu.be/動画ID
 #     label: 紹介動画                 # 省略すると URL から自動判定
 # video: https://youtu.be/動画ID     # image の代わりに一番上に動画を出す
-# tags: [Astro, TypeScript]
+tags: [Python, GitHub Actions, コネクトーム]
 order: 3
 ---
 

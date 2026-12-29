@@ -8,7 +8,7 @@ url: https://25bot.yub4-arema.dev/
 #   - url: https://youtu.be/動画ID
 #     label: 紹介動画                                    # 名前を変えたいときだけ
 # video: https://youtu.be/動画ID   # 書くとスクリーンショットの代わりに動画を一番上に出す
-# tags: [Next.js, Vercel]
+tags: [Next.js]
 order: 4
 ---
 

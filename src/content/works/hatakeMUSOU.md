@@ -7,7 +7,7 @@ links:
   - url: https://github.com/yub4-arema/palcade-hatakeMUSOU
   - url: https://x.com/palcade_ai/status/2128086640979788071?a=Ud4zZcXCaAGziJUR7x0&s=20
 # video: https://youtu.be/動画ID     # image の代わりに一番上に動画を出す
-# tags: [Astro, TypeScript]
+tags: [ゲーム, JavaScript, Web Audio API]
 order: 2
 ---
 
