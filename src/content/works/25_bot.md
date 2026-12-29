@@ -1,7 +1,7 @@
 ---
 title: 25_bot
 summary: UEC25生のtwitter投稿を取得するLLMと会話ができるbotです。
-image: /photos/works/25_bot.png
+image: /photos/works/25_bot.webp
 url: https://25bot.yub4-arema.dev/
 # links:
 #   - url: https://github.com/yub4-arema/リポジトリ名   # → 「GitHub ↗」ボタン

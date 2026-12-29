@@ -1,7 +1,7 @@
 ---
 title: FlyMerge
 summary: ハエにPRをApproveしてもらおう
-image: /photos/works/FlyMerge.jpg
+image: /photos/works/FlyMerge.webp
 links:
   - url: https://github.com/yub4-arema/flymerge
 #   - url: https://youtu.be/動画ID

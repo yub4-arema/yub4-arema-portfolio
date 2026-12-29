@@ -1,7 +1,7 @@
 ---
 title: ハタケ無双
 summary: Palcadeで投稿したゲームです。
-image: /photos/works/hatakeMUSOU.png
+image: /photos/works/hatakeMUSOU.webp
 url: https://palcade.ai/worlds/c19f0a68-1c23-4ab6-822f-894e946b6100 # 「サイトを開く」ボタン
 links:
   - url: https://github.com/yub4-arema/palcade-hatakeMUSOU
