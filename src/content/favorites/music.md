@@ -70,6 +70,12 @@ items:
   - title: プレシオスの鎖
     sub: 明石繆
     href: https://www.youtube.com/watch?v=R3ivYDQS5Po
+  - title: は？お前ほんとマジお前分かってねえわマジで一旦とりあえず聞けってマジ / feat.足立レイ
+    sub: d.j.ァネイロ
+    href: https://youtu.be/1G4bYPl09Zo?si=3FzCsE1SiXsBrh4f
+  - title: 言葉遊び / feat.Yi Xi
+    sub: d.j.ァネイロ
+    href: https://youtu.be/eGS-IjCUEzA?si=UFj5Zx3kmyiZu15h
   # 例 (href を足すと別タブで開く):
   # - title: 曲名
   #   sub: アーティスト名
