@@ -67,6 +67,9 @@ items:
     sub: PSYQUI
     href: https://youtu.be/rwxX90-KZOY?si=r-K3h3PelpRqUmlo
     crop: true
+  - title: プレシオスの鎖
+    sub: 明石繆
+    href: https://www.youtube.com/watch?v=R3ivYDQS5Po
   # 例 (href を足すと別タブで開く):
   # - title: 曲名
   #   sub: アーティスト名
