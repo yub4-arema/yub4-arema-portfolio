@@ -1,0 +1,3 @@
+# /rss と打っても RSS が開くようにする
+/rss /rss.xml 301
+/rss/ /rss.xml 301
