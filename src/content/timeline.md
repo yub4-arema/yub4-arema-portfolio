@@ -12,6 +12,9 @@ items:
   - date: "2025-08"
     title: U☆PoC～UECアイディア実証コンテスト～2025
     content: 企業賞を受賞
+  - date: "2025-10"
+    title: team411 副代表に就任
+    content: 現在3期目 (1.5年)
   - date: "2026-08"
     title: U☆PoC～UECアイディア実証コンテスト～2026
     content: Minanowaを発表する
