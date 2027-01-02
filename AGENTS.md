@@ -32,6 +32,7 @@ src/
     404.astro               404 ページ (noindex)
     works/[slug].astro      作品の解説ページ
     api/articles.ts         公開後も記事一覧を最新にする API (Worker で実行。30分キャッシュ)
+    rss.xml.ts              全サービスの記事をまとめた RSS (同上)
   components/               各セクションの部品
   content/                  Markdown ベースのコンテンツ (スキーマは src/content.config.ts)
     profile.md              プロフィール (frontmatter: Hero の名前・肩書・所属、フッター)
@@ -43,6 +44,7 @@ src/
   lib/
     content.ts              profile / sns / links / timeline の取得ヘルパー
     articles.ts             Zenn / note / Sizu.me の RSS をビルド時に取得
+    edgeCache.ts            Worker の応答を30分キャッシュする。API と RSS で共有
     anilist.ts              AniList から漫画の表紙をビルド時に取得 (失敗してもビルドは止めない)
     articleRow.ts           記事1行のクラスと DOM 生成。サーバー側とクライアント側で共有
     youtube.ts              YouTube URL の解析と Markdown 内の埋め込み (remark プラグイン)
